@@ -1,0 +1,484 @@
+<!doctype html><html lang="eu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#fbf7ee"><title>Alejandro eta Olaia</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap"><style>.rsvp{margin-top:12px;scroll-margin-top:24px}
+.rsvp h2{font-size:38px;color:var(--green)}
+.rsvp .sub{margin:6px 0 5px}
+.rsvp-deadline{margin:0 auto 20px;max-width:32ch;color:var(--green);font-size:17px;font-style:italic;line-height:1.4}
+label,.lab{display:block;font-weight:500;margin:24px 0 8px}
+input[type=text],input[type=email],textarea,select{font:inherit;font-size:17px;color:var(--ink)}
+input[type=text],textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--soft);border-radius:0;padding:8px 2px;min-height:44px;text-align:center}
+input[type=text]:not(#web){background:#fffdf8;border:1px solid #d2c8ba;border-radius:6px;padding:12px 14px;min-height:50px;text-align:start;box-shadow:inset 0 1px 2px rgba(62,48,32,.035)}
+textarea{resize:vertical;border:1px solid var(--line);padding:10px 12px;text-align:start}
+.name-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left;margin-top:8px}
+.name-fields .given{grid-column:1/-1}
+.name-fields label{display:block;font-size:15px;margin:0 0 3px;color:var(--soft);text-align:left}
+.name-fields input[type=text]{margin:0;width:100%;padding:10px 11px}
+.person .name-fields{margin:8px 0 14px}
+.reminder{margin:24px 0 4px;padding:14px 15px;border:1px solid var(--line);border-radius:8px;background:#f6efe3;text-align:left}
+.reminder-check{display:flex;align-items:flex-start;gap:10px;cursor:pointer;margin:0!important;line-height:1.45}
+.reminder-check input{flex:0 0 auto;accent-color:var(--green);width:20px;height:20px;margin-top:4px}
+.reminder small{display:block;font-size:14px;color:var(--soft);line-height:1.4;margin-top:8px}
+.reminder label[for="email"]{display:block;margin:12px 0 5px;text-align:left}
+.reminder input[type=email]{background:var(--paper);width:100%;border:1px solid #d2c8ba;border-radius:6px;padding:12px;min-height:50px}
+.thx .reminder-confirm{font-size:16px;color:var(--green);margin:12px 0}
+input::placeholder,textarea::placeholder{color:var(--soft);opacity:.8}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.opt{font:inherit;font-size:18px;padding:12px 6px;border:1px solid var(--green);background:transparent;color:var(--green);cursor:pointer;min-height:56px;border-radius:4px}
+.opt[aria-pressed=true]{background:var(--green);color:var(--paper)}
+#no{border-color:var(--soft);color:var(--soft)}
+#no[aria-pressed=true]{background:var(--soft);color:var(--paper)}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.pill{font:inherit;font-size:16px;padding:6px 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;min-height:44px}
+.pill[aria-pressed=true]{border-color:var(--green);background:var(--green);color:var(--paper)}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;border:0;border-inline-start:1px solid var(--line);background:transparent;color:var(--ink);padding:10px 2px;min-height:46px;cursor:pointer}
+.seg button:nth-child(odd){border-inline-start:0}
+.seg button:nth-child(n+3){border-top:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--green);color:var(--paper)}
+.bus-note{margin:12px 0 0;padding:10px 12px;border-left:2px solid #ae8b68;background:#f6efe3;color:var(--soft);text-align:left;font-size:15px;line-height:1.45}
+.person{margin-top:16px;padding:10px 14px 14px;border:1px solid var(--line);border-radius:14px;text-align:start}
+.person .ph{display:flex;align-items:center;justify-content:space-between;font-family:Marcellus,Georgia,serif;font-weight:600;font-size:19px;color:var(--green)}
+.person input[type=text]{text-align:start;margin:0 0 12px}
+.adds{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;margin-top:6px}
+.x{font:inherit;width:44px;height:44px;border:0;background:none;color:var(--soft);cursor:pointer;font-size:22px}
+.link{font:inherit;font-style:italic;background:none;border:0;color:var(--green);padding:10px 0;cursor:pointer;min-height:44px}
+.err{color:#a3402f;min-height:1em;margin:18px 0 0}
+.send{width:100%;font:inherit;font-size:19px;margin-top:10px;padding:14px;border:0;border-radius:4px;background:var(--green);color:var(--paper);cursor:pointer;min-height:54px}
+.send:disabled{opacity:.6}
+.thx{width:min(calc(100% - 32px),440px);max-width:440px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;margin:auto;padding:26px 22px 22px;border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink);text-align:center;box-shadow:0 12px 55px rgba(48,38,27,.24)}
+.thx::backdrop{background:rgba(38,31,26,.42);backdrop-filter:blur(2px)}
+body:has(.thx[open]){overflow:hidden}
+.thx .accept{width:100%;margin-top:20px;min-height:48px}
+.done{margin:18px 0 0;color:var(--green);font-size:20px}
+.thx .celebration-photo{display:block;width:auto;height:auto;max-width:min(100%,270px);max-height:245px;object-fit:contain;margin:16px auto 10px;animation:celebration-in 500ms ease-out both}
+@keyframes celebration-in{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+.thx h3{font-size:36px;margin:0 0 8px}
+.thx p{margin:0 0 6px}
+.thx .pv{font-size:14px;color:var(--soft);margin-top:16px}
+.thx .change-note{max-width:28em;margin:20px auto 0;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:#f6efe3;color:var(--soft);font-size:16px;line-height:1.55}
+@media(max-height:650px){.thx{padding:16px 18px}.thx .celebration-photo{max-height:185px}.thx .change-note{margin-top:12px;padding:8px 10px}.thx .accept{margin-top:12px}}
+@font-face{font-family:Brittany;src:local("Brittany Signature"),local("Brittany"),url("Brittany.woff2") format("woff2");font-display:swap}
+:root{color-scheme:light;--paper:#fbf7ee;--ink:#4a2e1e;--soft:#795e49;--green:#4a2e1e;--line:#d5c5b3}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#f3ecdf;color:var(--ink);font:16px/1.6 Marcellus,Georgia,serif}
+.sheet{max-width:570px;margin:auto;background:var(--paper);padding:24px clamp(19px,6vw,48px) 46px;text-align:center;min-height:100vh}
+@media(min-width:600px){.sheet{margin:24px auto;min-height:0;box-shadow:0 6px 40px #4a2e1e15}}
+h1,h2,h3{font-weight:400;font-family:Brittany,"Brush Script MT","Segoe Script",Georgia,serif;font-style:normal;line-height:1.28;margin:0}
+h1{font-size:clamp(34px,8vw,48px);margin:18px 0 5px}
+.date{font-size:13px;letter-spacing:.23em;margin:8px 0}
+.rings{display:flex;align-items:center;justify-content:center;gap:12px;margin:9px auto 23px}.rings:before,.rings:after{content:"";height:1px;width:50px;background:var(--line)}
+.lang{display:flex;justify-content:flex-end;gap:12px}.lang button{font:inherit;font-size:13px;border:0;border-bottom:1px solid transparent;background:none;color:var(--soft);padding:5px 1px;cursor:pointer}.lang button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.rsvp .sub{color:var(--soft);font-size:16px}label,.lab{font-weight:400;text-align:left}
+.name-fields input,.song-row input{font-size:16px}.seg button{font-size:15px}.rsvp-deadline:empty{display:none}
+.preview-banner{font-size:12px;color:var(--soft);border:1px dashed var(--line);padding:7px;margin:14px 0 0}
+.music{border-top:1px solid var(--line);margin:32px 0 14px;padding-top:12px}.music h3{font-size:32px}.music>p{margin:8px 0 20px;color:var(--soft)}
+.disco-stage{height:159px;position:relative;overflow:hidden}.disco-ball{position:absolute;top:0;left:calc(50% - 65px);width:130px;transform-origin:50% 0;cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation}.disco-ball:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.disco-ball.dancing{animation:swing 1s ease-in-out 4}@keyframes swing{0%,100%{transform:rotate(0)}25%{transform:rotate(18deg)}75%{transform:rotate(-18deg)}}
+.disco-spark{position:absolute;opacity:0;color:#b89a65;font-size:25px;pointer-events:none}.active .disco-spark{animation:shine .8s alternate 5}@keyframes shine{0%{opacity:0;transform:scale(.3)}100%{opacity:1;transform:scale(1.3)}}
+.disco-hint{font-size:11px;letter-spacing:.13em;color:var(--soft);margin:0 0 12px}
+.song-row{display:grid;grid-template-columns:1fr 1fr 44px;gap:8px;align-items:center;margin:10px 0}.song-row input{min-width:0}.song-row .x{min-width:44px}
+@media(max-width:410px){.song-row{grid-template-columns:1fr 44px}.song-row input:nth-child(2){grid-row:2}.song-row .x{grid-column:2;grid-row:1/3}}
+#songs .song-row:only-child .x{visibility:hidden}.song-add{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:4px;padding:9px 16px;cursor:pointer}.song-add:disabled{opacity:.5}
+.thx .rings{margin:18px auto}.thx h3{font-size:36px}@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style></head><body><main class="sheet"><div class="lang" role="group" aria-label="Hizkuntza / Idioma"><button type="button" data-l="eu" aria-pressed="true">Euskara</button><button type="button" data-l="es" aria-pressed="false">Castellano</button></div><header><h1>Alejandro &amp; Olaia</h1><p class="date">23 · 04 · 2027</p><div class="rings"><svg viewBox="0 0 120 48" width="104" height="43" aria-hidden="true"><g fill="none" stroke="#4a2e1e" stroke-width="1.6"><ellipse cx="49" cy="24" rx="14" ry="19" transform="rotate(-35 49 24)"/><ellipse cx="71" cy="24" rx="14" ry="19" transform="rotate(35 71 24)"/><path d="M56 10 Q64 16 64 24" stroke="#fbf7ee" stroke-width="5"/><path d="M56 10 Q64 16 64 24"/></g></svg></div></header><p class="preview-banner" id="preview" hidden></p><section class="rsvp" id="rsvp">
+<h2 data-t="q">Etorriko zara?</h2>
+<p class="sub" data-t="sub">Esan iezaguzu etorriko zaren ala ez.</p>
+<p class="rsvp-deadline" id="deadline" hidden></p>
+<form id="f" novalidate>
+<p class="lab" data-t="name">Zure izen-abizenak</p>
+<div class="name-fields">
+  <div class="given"><label for="nm" data-t="given">Izena</label><input type="text" id="nm" autocomplete="given-name" required maxlength="100" data-tp="given" placeholder="Izena"></div>
+  <div><label for="sn1" data-t="surname1">Lehen abizena</label><input type="text" id="sn1" autocomplete="family-name" required maxlength="100" data-tp="surname1" placeholder="Lehen abizena"></div>
+  <div><label for="sn2" data-t="surname2">Bigarren abizena</label><input type="text" id="sn2" autocomplete="off" required maxlength="100" data-tp="surname2" placeholder="Bigarren abizena"></div>
+</div>
+<input type="text" id="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+<div class="choice" role="group" id="attg" aria-label="Etorrera">
+<button type="button" class="opt" id="yes" aria-pressed="false" data-t="yes">Bai joango naz</button>
+<button type="button" class="opt" id="no" aria-pressed="false" data-t="no">Ezin naz joan</button>
+</div>
+<div id="siB" hidden>
+<p class="lab" id="busLabel" data-t="busQ">Autobusik behar dozu Elizara heltzeko?</p>
+<div class="seg" id="busChoice" role="group" aria-labelledby="busLabel">
+<button type="button" data-bus="si" aria-pressed="false" data-t="busYes">Bai</button>
+<button type="button" data-bus="no" aria-pressed="false" data-t="busNo">Ez</button>
+</div>
+<div id="busOriginBlock" hidden>
+<p class="lab" id="originLabel" data-t="busOrigin">Nondik?</p>
+<div class="seg" id="busOrigin" role="group" aria-labelledby="originLabel">
+<button type="button" data-origin="Bermeo" aria-pressed="false">Bermeo</button>
+<button type="button" data-origin="Bilbao" aria-pressed="false" data-t="bilbao">Bilbo</button>
+</div>
+<p class="bus-note" data-t="originProvisional">Irteerak eta ordutegiak baieztatzeko dagoz.</p>
+<p class="bus-note" data-t="busNote">Autobusa behar dozula markatzen badozu, zuretzat eta zugaz datozen guztientzat lekua gordeko dogu. Guztiok autobusez joango ez bazarie, mesedez, abisatu Alejandrori edo Olaiari.</p>
+</div>
+<p class="bus-note" data-t="returnTimes">Itzulerako autobusak: 23:00 eta 01:00 (behin-behineko ordutegiak).</p>
+<p class="lab" data-t="menuMe">Zure menua aukeratu</p>
+<div class="seg" id="mymenu" role="group">
+<button type="button" data-m="normal" aria-pressed="true" data-t="normal">Arrunta</button>
+<button type="button" data-m="vegetariano" aria-pressed="false" data-t="veg">Begetarianoa</button>
+<button type="button" data-m="infantil" aria-pressed="false" data-t="kidMenu">Haurrena</button>
+<button type="button" data-m="embarazada" aria-pressed="false" data-t="pregMenu">Haurdunentzat</button>
+</div>
+<p class="lab" data-t="who">Nogaz etorriko zara?</p>
+<div class="pills" id="pills">
+<button type="button" class="pill" data-w="solo" aria-pressed="false" data-t="solo">Bakarrik noa</button>
+<button type="button" class="pill" data-w="acomp" aria-pressed="false" data-t="acomp">Norbaitegaz noa</button>
+</div>
+<div id="comp"></div>
+<div class="adds" id="adds" hidden>
+<button type="button" class="link" id="add" data-t="add">+ Beste pertsona bat gehitu</button>
+<button type="button" class="link" id="addKid" data-t="addKid">+ Haur bat gehitu</button>
+</div>
+<label for="al" data-t="al">Alergiak edo intolerantziak (aukerakoa)</label>
+<textarea id="al" maxlength="500" rows="2" data-tp="alPh" placeholder="Zureak edo zugaz datorrenarenak"></textarea>
+<section class="music" aria-labelledby="musicTitle">
+<div class="disco-stage" id="discoStage">
+<span class="disco-spark" style="top:32%;left:18%">✧</span><span class="disco-spark" style="top:58%;left:8%;animation-delay:.2s">✦</span><span class="disco-spark" style="top:20%;right:15%;animation-delay:.3s">✦</span><span class="disco-spark" style="top:70%;right:18%;animation-delay:.1s">✧</span>
+<button type="button" class="disco-ball" id="discoBall" aria-label="Animar bola de discoteca"><svg viewBox="0 0 130 175" width="130" height="159" aria-hidden="true"><defs><clipPath id="sphere"><circle cx="65" cy="106" r="52"/></clipPath><radialGradient id="glow" cx=".28" cy=".2" r=".85"><stop stop-color="#fff" stop-opacity=".8"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#4a2e1e" stop-opacity=".4"/></radialGradient></defs><path d="M65 0V50" stroke="#8d715b" stroke-width="1.3"/><rect x="60" y="47" width="10" height="10" rx="2" fill="#9d8269"/><circle cx="65" cy="106" r="52" fill="#d9c6a9"/><g id="tiles" clip-path="url(#sphere)"></g><circle cx="65" cy="106" r="52" fill="url(#glow)" stroke="#a78b71" stroke-width=".7"/></svg></button>
+</div><div class="disco-hint" data-t="discoHint">Ukitu bola!</div>
+<h3 id="musicTitle" data-t="musicTitle">Musika ez dadila gelditu!</h3>
+<p data-t="musicText">Zein abesti ezin da falta gure ezkontzan?</p>
+<div id="songs"></div><button type="button" class="song-add" id="addSong" data-t="addSong">+ Beste abesti bat gehitu</button>
+<p class="disco-hint" data-t="optional">Aukerakoa</p></section>
+</div>
+<div id="noB" hidden>
+<label for="ms" data-t="ms">Mezuren bat utzi nahi diguzu? (aukerakoa)</label>
+<textarea id="ms" maxlength="500" rows="3"></textarea>
+</div>
+<div class="reminder" id="reminderBlock" hidden>
+  <label class="reminder-check"><input id="reminderOpt" type="checkbox"><span data-t="reminderOpt">Ezkontza bezperan oroigarri bat jaso nahi dot (aukerakoa).</span></label>
+  <div id="emailBlock" hidden>
+    <label for="email" data-t="emailLabel">Zure helbide elektronikoa</label>
+    <input id="email" type="email" autocomplete="email" maxlength="254" placeholder="zure@email.com">
+    <small data-t="emailPrivacy">Ezkontzako oroigarria bidaltzeko bakarrik erabiliko dogu.</small>
+  </div>
+</div>
+<p class="err" id="err" role="alert"></p>
+<button class="send" id="send" type="submit" hidden data-t="send">Erantzuna bidali</button>
+</form>
+<p id="done" class="done" hidden tabindex="-1" role="status" data-t="done">Erantzuna bidalita.</p>
+<button type="button" class="link" id="editResponse" hidden data-t="editResponse">Erantzuna aldatu</button>
+<dialog class="thx" id="thx" aria-labelledby="tt" aria-describedby="tp">
+<h3 id="tt"></h3>
+<p id="tp"></p>
+<div id="celebrationPhoto" class="rings" hidden><svg viewBox="0 0 120 48" width="104" height="43" aria-hidden="true"><g fill="none" stroke="#4a2e1e" stroke-width="1.6"><ellipse cx="49" cy="24" rx="14" ry="19" transform="rotate(-35 49 24)"/><ellipse cx="71" cy="24" rx="14" ry="19" transform="rotate(35 71 24)"/><path d="M56 10 Q64 16 64 24" stroke="#fbf7ee" stroke-width="5"/><path d="M56 10 Q64 16 64 24"/></g></svg></div>
+<p class="change-note" data-t="changeNote">Iritziz aldatzen badozu edo daturen bat aldatu behar badozu, bete barriz formularioa izen-abizen berberakaz, eta Alejandro edo Olaia abisatu mesedez.</p>
+<p class="reminder-confirm" id="reminderConfirm" hidden data-t="reminderConfirm">Ezkontza bezperan informazio guztia jasoko dozu posta elektronikoz.</p>
+<p class="pv" id="pv" hidden data-t="pv">Aurrebista: erantzun hau oraindik ez da inon gordetzen.</p>
+<button type="button" class="send accept" id="acceptConfirmation" data-t="accept" autofocus>Onartu</button>
+</dialog>
+</section></main><script>
+{
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwOiU21_8JjD0FQPBhh5BozRqFRFF1BB-BEdmHIYMgabXiddFwunOk-l-ZXaxgQ77A/exec'; // Aplicación web de Alejandro y Olaia.
+const DEADLINE = {es:'Fecha límite para confirmar: 31 de enero de 2027.',eu:'Erantzuteko azken eguna: 2027ko urtarrilaren 31.'};
+const BUS_ORIGINS = ['Bermeo','Bilbao']; // Mantener sincronizado con ORIGENES en Code.gs.
+  const T = {
+    es: {
+      discoHint:'¡TOCA LA BOLA!', musicTitle:'¡Que no pare la música!', musicText:'¿Qué canción no puede faltar en nuestra boda? Ayúdanos a crear la banda sonora de ese día.', addSong:'+ Añadir otra canción', song:'Título de la canción', artist:'Artista o grupo', optional:'Opcional', eSong:'Completa el título y el artista de cada canción o elimina la fila.', removeSong:'Quitar canción', originPh:'Localidad o parada', deadlinePrefix:'Confirma antes del ', preview:'Modo de prueba: no se guardan las respuestas.', animate:'Animar bola de discoteca',
+
+      doc:'Alejandro y Olaia · 23 de abril de 2027', dateLine:'Diciembre de 2026', sign:'Alejandro y Olaia', hello:'Queridos amigos y familia:',
+      q:'¿Vienes?', sub:'Cuéntanos si podrás estar.', name:'Tu nombre y apellidos', att:'Asistencia',
+      yes:'¡Sí, iré!', no:'No puedo ir', busQ:'¿Necesitas autobús para llegar a la iglesia?', busYes:'Sí', busNo:'No', busOrigin:'¿Desde dónde?', bilbao:'Bilbao', originProvisional:'Salidas y horarios pendientes de confirmar.', returnTimes:'Autobuses de vuelta: 23:00 y 01:00 h (horarios provisionales).', busNote:'Si marcas que necesitas autobús, contaremos una plaza para ti y para cada persona que venga contigo. Si no vais todos en autobús, por favor, avisa a Alejandro u Olaia.', eBus:'Dinos si necesitas autobús para llegar a la iglesia.', eOrigin:'Selecciona desde dónde necesitas el autobús.', who:'¿Con quién vienes?', solo:'Voy solo/a', pareja:'Con mi pareja', grupo:'Con más personas',
+      add:'+ Añadir otra persona', acomp:'Voy acompañado/a', addKid:'+ Añadir un niño/a', personN:i=>`Persona ${i}`, namePh:'Nombre y apellidos', eNone:'Añade al menos a una persona o marca «Voy solo/a».', menuMe:'Elige tu menú', normal:'Normal', veg:'Vegetariano', kidMenu:'Infantil', pregMenu:'Embarazadas', menuOf:i=>`Menú de la persona ${i}`, partner:'Nombre de tu pareja', person:i=>`Nombre de la persona ${i}`, remove:i=>`Quitar persona ${i}`,
+      al:'Alergias o intolerancias (opcional)', alPh:'Tuyas o de quien venga contigo', ms:'¿Quieres dejarnos un mensaje? (opcional)',
+      given:'Nombre', surname1:'Primer apellido', surname2:'Segundo apellido',
+      reminderOpt:'Quiero recibir un recordatorio el día anterior a la boda (opcional).', emailLabel:'Tu correo electrónico', emailPrivacy:'Solo lo utilizaremos para enviarte el recordatorio de la boda.', reminderConfirm:'El día anterior a la boda recibirás un correo con toda la información.', eEmail:'Introduce un correo electrónico válido.', eDuplicate:'Hay dos personas con el mismo nombre y apellidos en esta respuesta. Revisa los datos.',
+      send:'Enviar respuesta', sending:'Enviando…',
+      eName:'Escribe tu nombre y tus dos apellidos, porfa.', eAtt:'Dinos si vienes o no.', eWho:'Dinos con quién vienes.', eComp:'Falta el nombre o alguno de los dos apellidos de un acompañante.',
+      eSend:'No hemos podido confirmar que se haya guardado. Vuelve a intentarlo con los mismos datos en un momento.',
+      okYes:n=>`¡Gracias, ${n}!!`, okNo:n=>`Gracias por avisar, ${n}`, seeOne:'¡Nos vemos el 23 de abril!', seeMany:k=>'¡Nos vemos el 23 de abril!',
+      miss:'Te echaremos de menos.', done:'Respuesta enviada.', accept:'Aceptar', editResponse:'Modificar mi respuesta', changeNote:'Si cambias de opinión o necesitas modificar algún dato, vuelve a rellenar el formulario con el mismo nombre y apellidos y, por favor, avisa a Alejandro u Olaia.', pv:'Vista previa: esta respuesta todavía no se guarda en ningún sitio.'
+    },
+    eu: {
+      discoHint:'UKITU BOLA!', musicTitle:'Musika ez dadila gelditu!', musicText:'Zein abesti ezin da falta gure ezkontzan? Lagundu egun berezi horretako musika aukeratzen.', addSong:'+ Beste abesti bat gehitu', song:'Abestiaren izena', artist:'Artista edo taldea', optional:'Aukerakoa', eSong:'Bete abestiaren eta artistaren izenak edo kendu lerroa.', removeSong:'Abestia kendu', originPh:'Herria edo geltokia', deadlinePrefix:'Formularioa bete ', preview:'Proba modua: erantzunak ez dira gordetzen.', animate:'Disko-bola mugitu',
+
+      doc:'Alejandro eta Olaia · 2027ko apirilaren 23a', dateLine:'2026ko abendua', sign:'Alejandro eta Olaia', hello:'Lagun eta senide maiteok:',
+      q:'Etorriko zara?', sub:'Esan iezaguzu etorriko zaren ala ez.', name:'Zure izen-abizenak', att:'Etorrera',
+      yes:'Bai joango naz', no:'Ezin naz joan', busQ:'Autobusik behar dozu Elizara heltzeko?', busYes:'Bai', busNo:'Ez', busOrigin:'Nondik?', bilbao:'Bilbo', originProvisional:'Irteerak eta ordutegiak baieztatzeko dagoz.', returnTimes:'Itzulerako autobusak: 23:00 eta 01:00 (behin-behineko ordutegiak).', busNote:'Autobusa behar dozula markatzen badozu, zuretzat eta zugaz datozen guztientzat lekua gordeko dogu. Guztiok autobusez joango ez bazarie, mesedez, abisatu Alejandrori edo Olaiari.', eBus:'Esan iezaguzu elizara heltzeko autobusik behar dozun.', eOrigin:'Aukeratu nondik behar dozun autobusa.', who:'Nogaz etorriko zara?', solo:'Bakarrik noa', pareja:'Nire bikoteagaz', grupo:'Beste batzuekaz',
+      add:'+ Beste pertsona bat gehitu', acomp:'Norbaitegaz noa', addKid:'+ Haur bat gehitu', personN:i=>`${i}. pertsona`, namePh:'Izen-abizenak', eNone:'Gehitu gutxienez pertsona bat edo hautatu «Bakarrik noa».', menuMe:'Zure menua aukeratu', normal:'Arrunta', veg:'Begetarianoa', kidMenu:'Haurrena', pregMenu:'Haurdunentzat', menuOf:i=>`${i}. pertsonaren menua`, partner:'Zure bikotearen izena', person:i=>`${i}. pertsonaren izena`, remove:i=>`${i}. pertsona kendu`,
+      al:'Alergiak edo intolerantziak (aukerakoa)', alPh:'Zureak edo zugaz datorrenarenak', ms:'Mezuren bat utzi nahi diguzu? (aukerakoa)',
+      given:'Izena', surname1:'Lehen abizena', surname2:'Bigarren abizena',
+      reminderOpt:'Ezkontza bezperan oroigarri bat jaso nahi dot (aukerakoa).', emailLabel:'Zure helbide elektronikoa', emailPrivacy:'Ezkontzako oroigarria bidaltzeko bakarrik erabiliko dogu.', reminderConfirm:'Ezkontza bezperan informazio guztia jasoko dozu posta elektronikoz.', eEmail:'Idatzi baliozko helbide elektroniko bat.', eDuplicate:'Izen-abizen berberakaz bi pertsona dagoz erantzunean. Begiratu datuak, mesedez.',
+      send:'Erantzuna bidali', sending:'Bidaltzen…',
+      eName:'Idatzi zure izena eta bi abizenak, mesedez.', eAtt:'Esan iezaguzu etorriko zaren ala ez.', eWho:'Esan iezaguzu nogaz etorriko zaren.', eComp:'Laguntzaileren baten izena edo abizenen bat falta da.',
+      eSend:'Ezin izan dogu baieztatu erantzuna gorde danik. Saiatu barriz geroxeago datu berberakaz.',
+      okYes:n=>`Eskerrik asko, ${n}!!`, okNo:n=>`Eskerrik asko abisatzeagatik, ${n}`, seeOne:'Apirilaren 23an ikusiko gara!', seeMany:k=>'Apirilaren 23an ikusiko gara!',
+      miss:'Faltan botako zaitugu.', done:'Erantzuna bidalita.', accept:'Onartu', editResponse:'Erantzuna aldatu', changeNote:'Iritziz aldatzen badozu edo daturen bat aldatu behar badozu, bete barriz formularioa izen-abizen berberakaz, eta Alejandro edo Olaia abisatu mesedez.', pv:'Aurrebista: erantzun hau oraindik ez da inon gordetzen.'
+    }
+  };
+  const $ = i => document.getElementById(i);
+  let saved = ''; try { saved = localStorage.getItem('alejandro-olaia-lang') || ''; } catch (x) {}
+  const defLang = T[saved] ? saved : 'eu';
+  const blank = () => ({nm:'', sn1:'', sn2:'', reminder:false, email:'', att:'', bus:'', busOrigin:'', w:'', menu:'normal', comp:[], songs:[{title:'',artist:''}], al:'', ms:'', sent:false, ack:false, lang:defLang});
+  let S = blank();
+  const t = k => T[S.lang][k];
+
+  function applyLang() {
+    document.documentElement.lang = S.lang;
+    document.title = t('doc');
+    document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t(e.dataset.t); });
+    document.querySelectorAll('[data-tp]').forEach(e => { e.placeholder = t(e.dataset.tp); });
+    document.querySelectorAll('[data-talt]').forEach(e => { e.alt = t(e.dataset.talt); });
+    $('attg').setAttribute('aria-label', t('att'));
+    $('discoBall').setAttribute('aria-label',t('animate'));
+    $('preview').hidden=!!ENDPOINT;
+    $('preview').textContent=t('preview');
+    $('deadline').hidden=!DEADLINE[S.lang];
+    $('deadline').textContent=DEADLINE[S.lang];
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === S.lang));
+  }
+  const trimName = v => String(v || '').normalize('NFC').trim().replace(/\s+/g,' ');
+  const nameParts = (n,a,b) => ({nombre:trimName(n), apellido1:trimName(a), apellido2:trimName(b)});
+  const fullName = p => [p.nombre,p.apellido1,p.apellido2].filter(Boolean).join(' ');
+  const validPart = v => v.length <= 100 && /\p{L}/u.test(v) && /^[\p{L}\p{M} .’'\-]+$/u.test(v);
+  const validName = p => [p.nombre,p.apellido1,p.apellido2].every(validPart);
+  const normKey = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+  const validEmail = s => s.length <= 254 && /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(s);
+  function companionField(i,field,label,cls='') {
+    return `<div class="${cls}"><label for="c${i}${field}">${t(label)}</label><input type="text" id="c${i}${field}" data-i="${i}" data-field="${field}" autocomplete="off" required maxlength="100" placeholder="${t(label)}"></div>`;
+  }
+  const MK = {normal:'normal', vegetariano:'veg', infantil:'kidMenu', embarazada:'pregMenu'};
+  function renderComp() {
+    $('comp').innerHTML = S.comp.map((c, i) => `<div class="person">
+      <div class="ph"><span>${t('personN')(i + 2)}</span><button type="button" class="x" data-r="${i}" aria-label="${t('remove')(i + 2)}">×</button></div>
+      <div class="name-fields">${companionField(i,'n','given','given')}${companionField(i,'a1','surname1')}${companionField(i,'a2','surname2')}</div>
+      <div class="seg" role="group" aria-label="${t('menuOf')(i + 2)}">${Object.keys(MK).map(m => `<button type="button" data-ci="${i}" data-mv="${m}" aria-pressed="${(c.m || 'normal') === m}">${t(MK[m])}</button>`).join('')}</div>
+    </div>`).join('');
+    S.comp.forEach((c, i) => { ['n','a1','a2'].forEach(k => { $('c' + i + k).value = c[k] || ''; }); });
+    $('adds').hidden = S.w !== 'acomp';
+    $('add').disabled = $('addKid').disabled = S.comp.length >= 19;
+  }
+
+  function render() {
+    ['nm','sn1','sn2','email'].forEach(k => { if (document.activeElement !== $(k)) $(k).value = S[k]; });
+    $('reminderOpt').checked = S.reminder;
+    $('reminderBlock').hidden = S.att !== 'si';
+    $('emailBlock').hidden = S.att !== 'si' || !S.reminder;
+    $('email').required = S.att === 'si' && S.reminder;
+    $('reminderConfirm').hidden = !(S.sent && S.att === 'si' && S.reminder && ENDPOINT);
+    if (document.activeElement !== $('al')) $('al').value = S.al;
+    if (document.activeElement !== $('ms')) $('ms').value = S.ms;
+    $('yes').setAttribute('aria-pressed', S.att === 'si');
+    $('no').setAttribute('aria-pressed', S.att === 'no');
+    $('siB').hidden = S.att !== 'si';
+    $('busOriginBlock').hidden = S.att !== 'si' || S.bus !== 'si';
+    document.querySelectorAll('#busChoice button').forEach(b => b.setAttribute('aria-pressed', b.dataset.bus === S.bus));
+    document.querySelectorAll('#busOrigin button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.origin===S.busOrigin));
+    $('noB').hidden = !S.att;
+    $('send').hidden = !S.att;
+    document.querySelectorAll('#pills .pill').forEach(p => p.setAttribute('aria-pressed', p.dataset.w === S.w));
+    document.querySelectorAll('#mymenu button').forEach(p => p.setAttribute('aria-pressed', p.dataset.m === S.menu));
+    $('f').hidden = S.sent;
+    $('done').hidden = !S.sent || !S.ack; $('done').textContent=ENDPOINT?t('done'):t('preview');
+    $('editResponse').hidden = !S.sent || !S.ack;
+    $('celebrationPhoto').hidden = !(S.sent && S.att === 'si');
+    if (S.sent) {
+      const first = trimName(S.nm);
+      $('tt').textContent = S.att === 'si' ? t('okYes')(first) : t('okNo')(first);
+      $('tp').textContent = S.att === 'si' ? (S.comp.length ? t('seeMany')(S.comp.length + 1) : t('seeOne')) : t('miss');
+      $('pv').hidden = !!ENDPOINT;
+    }
+  }
+
+  function confetti() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cv = document.createElement('canvas');
+    cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50';
+    $('thx').appendChild(cv);
+    const dpr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    const x = cv.getContext('2d'); x.scale(dpr, dpr);
+    const cols = ['#4a2e1e','#c5a36d','#e3d3bd','#a48264','#f0e5d2'];
+    const P = Array.from({length: 180}, (_, i) => {
+      const side = i % 2 ? 1 : -1;
+      return {x: W / 2 + side * W * .42, y: H + 10, vx: -side * (3 + Math.random() * 7), vy: -(11 + Math.random() * 9),
+        w: 6 + Math.random() * 6, h: 3 + Math.random() * 4, r: Math.random() * 6.28, vr: (Math.random() - .5) * .3,
+        c: cols[Math.random() * cols.length | 0], t: Math.random() * 6.28};
+    });
+    const t0 = performance.now(), D = 6000;
+    const f = now => {
+      if (!$('thx').open || !cv.isConnected) { cv.remove(); return; }
+      const el = now - t0; x.clearRect(0, 0, W, H);
+      for (const p of P) {
+        p.vy += .22; p.vx *= .985; if (p.vy > 2.4) p.vy = 2.4;
+        p.x += p.vx + Math.sin(p.t += .08) * .8; p.y += p.vy; p.r += p.vr;
+        x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.scale(1, Math.cos(p.t));
+        x.globalAlpha = Math.max(0, 1 - Math.max(0, el - D * .8) / (D * .2));
+        x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); x.restore();
+      }
+      if (el < D) requestAnimationFrame(f); else cv.remove();
+    };
+    requestAnimationFrame(f);
+  }
+
+  // El POST es sencillo (no-cors); un recibo aleatorio verifica después que el
+  // servidor ha guardado la fila. El GET solo devuelve el estado, nunca datos.
+  const nuevoRecibo = () => Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+  function comprobarRecibo(token) {
+    return new Promise(resolve => {
+      const script = document.createElement('script');
+      let timer;
+      const terminar = estado => {
+        clearTimeout(timer); script.remove(); delete window.__bodaReceipt; resolve(estado);
+      };
+      window.__bodaReceipt = r => { if (r && r.token===token) terminar(r.estado); };
+      script.onerror = () => terminar('pendiente');
+      timer = setTimeout(()=>terminar('pendiente'), 8000);
+      script.src = ENDPOINT + '?recibo=' + encodeURIComponent(token) + '&t=' + Date.now();
+      document.head.appendChild(script);
+    });
+  }
+  async function confirmarGuardado(token) {
+    for(let i=0;i<3;i++) {
+      const estado=await comprobarRecibo(token);
+      if(estado==='ok') return true;
+      if(estado==='error') return false;
+      await new Promise(r=>setTimeout(r,700));
+    }
+    return false;
+  }
+  function renderSongs(){
+    $('songs').innerHTML='';
+    S.songs.forEach((s,i)=>{const row=document.createElement('div');row.className='song-row';for(const field of ['title','artist']){const el=document.createElement('input');el.type='text';el.maxLength=150;el.placeholder=t(field==='title'?'song':'artist');el.setAttribute('aria-label',el.placeholder+' '+(i+1));el.dataset.songIndex=i;el.dataset.field=field;el.value=s[field];row.appendChild(el);}const b=document.createElement('button');b.type='button';b.className='x';b.textContent='×';b.setAttribute('aria-label',t('removeSong')+' '+(i+1));b.dataset.removeSong=i;row.appendChild(b);$('songs').appendChild(row);});
+    $('addSong').disabled=S.songs.length>=10;
+  }
+  function bind() {
+    const palette=['#e9dfcf','#b9a184','#f7f1e5','#a88c70','#d6c3a9','#c9b398','#fff9ec','#8c725b'];
+    for(let r=0;r<13;r++)for(let c=0;c<13;c++){const t=document.createElementNS('http://www.w3.org/2000/svg','rect');for(const [k,v] of Object.entries({x:13+c*8,y:54+r*8,width:7.4,height:7.4,fill:palette[(r*7+c*3+r*c)%palette.length]}))t.setAttribute(k,v);$('tiles').appendChild(t);}
+    let discoTimer;
+    $('discoBall').addEventListener('click',()=>{clearTimeout(discoTimer);$('discoBall').classList.remove('dancing');$('discoStage').classList.remove('active');void $('discoBall').offsetWidth;$('discoBall').classList.add('dancing');$('discoStage').classList.add('active');discoTimer=setTimeout(()=>{$('discoBall').classList.remove('dancing');$('discoStage').classList.remove('active');},4200);});
+    $('addSong').addEventListener('click',()=>{if(S.songs.length<10){S.songs.push({title:'',artist:''});renderSongs();$('songs').lastElementChild.querySelector('input').focus();}});
+    $('songs').addEventListener('input',e=>{const el=e.target;if(el.dataset.songIndex!=null)S.songs[+el.dataset.songIndex][el.dataset.field]=el.value;});
+    $('songs').addEventListener('click',e=>{const el=e.target.closest('[data-remove-song]');if(!el)return;S.songs.splice(+el.dataset.removeSong,1);if(!S.songs.length)S.songs.push({title:'',artist:''});renderSongs();});
+    document.querySelector('.lang').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      S.lang = b.dataset.l;
+      try { localStorage.setItem('alejandro-olaia-lang', S.lang); } catch (x) {}
+      $('err').textContent = '';
+      applyLang(); renderComp(); renderSongs(); render();
+    });
+    ['nm','sn1','sn2','email'].forEach(k => $(k).addEventListener('input', e => { S[k] = e.target.value; }));
+    $('reminderOpt').addEventListener('change', e => { S.reminder = e.target.checked; if (!S.reminder) S.email = ''; render(); });
+    $('al').addEventListener('input', e => { S.al = e.target.value; });
+    $('ms').addEventListener('input', e => { S.ms = e.target.value; });
+    $('yes').addEventListener('click', () => { S.att = 'si'; $('err').textContent = ''; render(); });
+    $('no').addEventListener('click', () => { S.att = 'no'; S.reminder = false; S.email = ''; $('err').textContent = ''; render(); });
+    $('busChoice').addEventListener('click', e => {
+      const b = e.target.closest('[data-bus]'); if (!b) return;
+      S.bus = b.dataset.bus;
+      if (S.bus !== 'si') S.busOrigin = '';
+      $('err').textContent = ''; render();
+    });
+    $('busOrigin').addEventListener('click',e=>{const b=e.target.closest('[data-origin]');if(!b||!BUS_ORIGINS.includes(b.dataset.origin))return;S.busOrigin=b.dataset.origin;$('err').textContent='';render();});
+    $('mymenu').addEventListener('click', e => {
+      const p = e.target.closest('button'); if (!p) return;
+      S.menu = p.dataset.m; render();
+    });
+    $('pills').addEventListener('click', e => {
+      const p = e.target.closest('.pill'); if (!p) return;
+      S.w = p.dataset.w;
+      if (S.w === 'solo') S.comp = [];
+      else if (!S.comp.length) S.comp = [{n:'', a1:'', a2:'', m:'normal'}];
+      renderComp(); render();
+    });
+    $('comp').addEventListener('input', e => {
+      const el = e.target;
+      if (el.dataset.i != null) S.comp[+el.dataset.i][el.dataset.field] = el.value;
+    });
+    $('comp').addEventListener('click', e => {
+      const mv = e.target.closest('[data-mv]');
+      if (mv) {
+        S.comp[+mv.dataset.ci].m = mv.dataset.mv;
+        mv.parentNode.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === mv));
+        return;
+      }
+      const r = e.target.closest('[data-r]'); if (!r) return;
+      S.comp.splice(+r.dataset.r, 1);
+      if (!S.comp.length) S.w = 'solo';
+      renderComp(); render();
+    });
+    const addPerson = m => { if (S.comp.length >= 19) return; S.comp.push({n:'',a1:'',a2:'',m}); renderComp(); $('c' + (S.comp.length - 1) + 'n').focus(); };
+    $('add').addEventListener('click', () => addPerson('normal'));
+    $('addKid').addEventListener('click', () => addPerson('infantil'));
+    $('editResponse').addEventListener('click', () => {
+      S.sent = false; S.ack = false;
+      $('err').textContent = ''; renderComp(); render();
+      $('rsvp').scrollIntoView({behavior: 'smooth', block: 'start'});
+      $('nm').focus({preventScroll:true});
+    });
+    $('acceptConfirmation').addEventListener('click', () => {
+      S.ack = true;
+      $('thx').close();
+      render();
+      $('done').focus({preventScroll:true});
+    });
+    $('thx').addEventListener('cancel', e => e.preventDefault());
+    $('f').addEventListener('submit', async e => {
+      e.preventDefault();
+      const err = k => { $('err').textContent = k ? t(k) : ''; };
+      const principal = nameParts(S.nm,S.sn1,S.sn2);
+      if (!validName(principal)) return err('eName');
+      if (!S.att) return err('eAtt');
+      if (S.att === 'si' && !['si','no'].includes(S.bus)) return err('eBus');
+      if (S.att === 'si' && S.bus === 'si' && !BUS_ORIGINS.includes(S.busOrigin)) return err('eOrigin');
+      if (S.att === 'si' && !S.w) return err('eWho');
+      if (S.att === 'si' && S.w === 'acomp' && !S.comp.length) return err('eNone');
+      const companions = S.att === 'si' ? S.comp.map(c => ({...nameParts(c.n,c.a1,c.a2),menu:c.m || 'normal'})) : [];
+      if (companions.some(c => !validName(c))) return err('eComp');
+      const names = [principal,...companions].map(p => normKey(fullName(p)));
+      if (new Set(names).size !== names.length) return err('eDuplicate');
+      if (S.att === 'si' && S.reminder && !validEmail(S.email.trim())) return err('eEmail');
+      const songs=S.songs.map(s=>({title:s.title.trim(),artist:s.artist.trim()})).filter(s=>s.title||s.artist);
+      if(S.att==='si' && songs.some(s=>!s.title||!s.artist)) return err('eSong');
+      err('');
+      const si = S.att === 'si';
+      const ppl = si ? [{n:fullName(principal), m:S.menu}, ...companions.map(c => ({n:fullName(c),m:c.menu}))] : [];
+      const cnt = m => ppl.filter(x => x.m === m).length;
+      const payload = {
+        fecha: new Date().toLocaleString('es-ES'),
+        nombre: fullName(principal),
+        nombre_partes: principal,
+        acompanantes_detalle: companions,
+        recordatorio: si && S.reminder,
+        correo: si && S.reminder ? S.email.trim() : '',
+        idioma: S.lang,
+        asistencia: si ? 'Sí' : 'No',
+        autobus_iglesia: si ? (S.bus === 'si' ? 'Sí' : 'No') : '',
+        origen_autobus: si && S.bus === 'si' ? S.busOrigin.trim() : '',
+        plazas_autobus: si && S.bus === 'si' ? ppl.length : 0, 
+        su_menu: si ? S.menu : '',
+        con: si ? ({solo:'Solo/a', acomp:'Acompañado/a'})[S.w] : '',
+        acompanantes: si ? companions.map(c => `${fullName(c)} (${c.menu})`).join(', ') : '',
+        total: ppl.length,
+        adultos: ppl.length - cnt('infantil'),
+        ninos: cnt('infantil'),
+        normal: cnt('normal'),
+        vegetariano: cnt('vegetariano'),
+        infantil: cnt('infantil'),
+        embarazada: cnt('embarazada'),
+        alergias: si ? S.al.trim() : '',
+        mensaje: S.ms.trim(),
+         canciones: si ? songs : [],
+        web: $('web').value
+      };
+      if (ENDPOINT) {
+        $('send').disabled = true; $('send').textContent = t('sending'); $('f').inert=true; document.querySelector('.lang').inert=true;
+        try {
+          payload.recibo = nuevoRecibo();
+          await fetch(ENDPOINT, {method:'POST', mode:'no-cors', body: JSON.stringify(payload)});
+          if (!await confirmarGuardado(payload.recibo)) throw new Error('Sin recibo');
+        } catch (x) {
+          $('f').inert=false; document.querySelector('.lang').inert=false; $('send').disabled = false; $('send').textContent = t('send');
+          return err('eSend');
+        }
+        $('f').inert=false; document.querySelector('.lang').inert=false; $('send').disabled = false; $('send').textContent = t('send');
+      }
+      S.sent = true; S.ack = false; render();
+      $('rsvp').scrollIntoView({behavior: 'smooth', block: 'start'});
+      $('thx').showModal();
+      $('thx').scrollTop = 0;
+      if (si) confetti();
+    });
+  }
+  bind(); applyLang(); renderComp(); renderSongs(); render();
+}
+</script></body></html>
