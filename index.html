@@ -113,7 +113,7 @@ h1{font-size:clamp(34px,8vw,48px);margin:18px 0 5px}
 <button type="button" data-origin="Bilbao" aria-pressed="false" data-t="bilbao">Bilbo</button>
 </div>
 <p class="bus-note" data-t="originProvisional">Irteerak eta ordutegiak baieztatzeko daude.</p>
-<p class="bus-note" data-t="busNote">Autobusa behar duzula adierazten baduzu, zuretzat eta zure bikotekidearentzat ere (etortzen bada) lekua gordeko dugu. Bietako batek bakarrik behar badu autobusa, mesedez, jakinarazi Olaiari edo Alejandrori.</p>
+<p class="bus-note" data-t="busNote">Autobusa behar duzula adierazten baduzu eta bikotekidearekin etortzen bazara, zeuretzat eta bikotekidearentzat gordeko dugu lekua. Biotako batek bakarrik behar badu autobusa, mesedez, jakinarazi iezaiozu Olaiari edo Alejandrori.</p>
 </div>
 <p class="bus-note" data-t="returnTimes">Itzulerako autobusak: 23:00 eta 01:00 (behin-behineko ordutegiak).</p>
 <p class="lab" data-t="menuMe">Zure menua aukeratu</p>
@@ -195,7 +195,7 @@ const BUS_ORIGINS = ['Bermeo','Bilbao']; // Mantener sincronizado con ORIGENES e
 
       doc:'Olaia eta Alejandro · 2027ko apirilaren 23a', dateLine:'2027.04.23', sign:'Olaia eta Alejandro', hello:'Lagun eta senide maiteok:',
       q:'Etorriko zara?', sub:'Esan iezaguzu etorriko zaren ala ez.', name:'Zure izen-abizenak', att:'Etorrera',
-      yes:'Bai, joango naiz', no:'Ezin naiz joan', busQ:'Autobusik behar duzu elizara heltzeko?', busYes:'Bai', busNo:'Ez', busOrigin:'Nondik?', bilbao:'Bilbo', originProvisional:'Irteerak eta ordutegiak baieztatzeko daude.', returnTimes:'Itzulerako autobusak: 23:00 eta 01:00 (behin-behineko ordutegiak).', busNote:'Autobusa behar duzula adierazten baduzu, zuretzat eta zure bikotekidearentzat ere (etortzen bada) lekua gordeko dugu. Bietako batek bakarrik behar badu autobusa, mesedez, jakinarazi Olaiari edo Alejandrori.', eBus:'Esan iezaguzu elizara heltzeko autobusik behar duzun.', eOrigin:'Aukeratu nondik behar duzun autobusa.', who:'Norekin etorriko zara?', solo:'Bakarrik joango naiz',
+      yes:'Bai, joango naiz', no:'Ezin naiz joan', busQ:'Autobusik behar duzu elizara heltzeko?', busYes:'Bai', busNo:'Ez', busOrigin:'Nondik?', bilbao:'Bilbo', originProvisional:'Irteerak eta ordutegiak baieztatzeko daude.', returnTimes:'Itzulerako autobusak: 23:00 eta 01:00 (behin-behineko ordutegiak).', busNote:'Autobusa behar duzula adierazten baduzu eta bikotekidearekin etortzen bazara, zeuretzat eta bikotekidearentzat gordeko dugu lekua. Biotako batek bakarrik behar badu autobusa, mesedez, jakinarazi iezaiozu Olaiari edo Alejandrori.', eBus:'Esan iezaguzu elizara heltzeko autobusik behar duzun.', eOrigin:'Aukeratu nondik behar duzun autobusa.', who:'Norekin etorriko zara?', solo:'Bakarrik joango naiz',
       acomp:'Bikotekidearekin joango naiz', personN:i=>'Bikotekidearen datuak', namePh:'Izen-abizenak', eNone:'Bete bikotekidearen datuak edo hautatu «Bakarrik joango naiz».', menuMe:'Zure menua aukeratu', normal:'Arrunta', veg:'Begetarianoa', menuOf:i=>'Bikotekidearen menua', partner:'Bikotekidearen izena', person:i=>`${i}. pertsonaren izena`, remove:i=>'Bikotekidea kendu',
       al:'Alergiak eta intolerantziak (Zeureak eta bikotekidearenak)', alPh:'Aukerakoa', ms:'Mezuren bat utzi nahi diguzu? (aukerakoa)',
       given:'Izena', surname1:'Lehen abizena', surname2:'Bigarren abizena',
@@ -203,7 +203,7 @@ const BUS_ORIGINS = ['Bermeo','Bilbao']; // Mantener sincronizado con ORIGENES e
       send:'Erantzuna bidali', sending:'Bidaltzen…',
       eName:'Idatzi zure izena eta bi abizenak, mesedez.', eAtt:'Esan iezaguzu etorriko zaren ala ez.', eWho:'Esan iezaguzu norekin etorriko zaren.', eComp:'Bikotekidearen izena edo bi abizenetako bat falta da.',
       eSend:'Ezin izan dugu baieztatu erantzuna gorde denik. Saiatu berriro geroago datu berekin.',
-      okYes:n=>`Eskerrik asko, ${n}!!`, okNo:n=>`Eskerrik asko abisatzeagatik, ${n}`, seeOne:'Apirilaren 23an ikusiko gara!', seeMany:k=>'Apirilaren 23an ikusiko gara!',
+      okYes:n=>`Eskerrik asko, ${n}!!`, okNo:n=>`Eskerrik asko abisatzeagatik, ${n}`, seeOne:'Apirilaren 23an elkartuko gara!', seeMany:k=>'Apirilaren 23an elkartuko gara!',
       miss:'Faltan botako zaitugu.', done:'Erantzuna bidalita.', accept:'Onartu', editResponse:'Erantzuna aldatu', changeNote:'Iritziz aldatzen baduzu edo daturen bat aldatu behar baduzu, bete berriro formularioa izen-abizen berekin eta, mesedez, jakinarazi iezaiozu Olaiari edo Alejandrori.', pv:'Aurrebista: erantzun hau oraindik ez da inon gordetzen.'
     }
   };
