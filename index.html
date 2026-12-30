@@ -160,7 +160,7 @@ h1{font-size:clamp(34px,8vw,48px);margin:18px 0 5px}
 <h3 id="tt"></h3>
 <p id="tp"></p>
 <div id="celebrationPhoto" class="rings" hidden><svg viewBox="0 0 125 60" width="106" height="51" aria-hidden="true" focusable="false"><defs><linearGradient id="thanksRings-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b18a49"/><stop offset=".40" stop-color="#d4b674"/><stop offset=".75" stop-color="#b28a47"/><stop offset="1" stop-color="#aa8040"/></linearGradient><clipPath id="thanksRings-front"><rect x="52" y="0" width="29" height="26"/></clipPath></defs><g fill="none" stroke="url(#thanksRings-gold)" stroke-width="3.4"><path d="M69.013 20.232 A25 18 -23 0 1 22.987 39.768 A25 18 -23 0 1 69.013 20.232 Z"/><path d="M102.013 39.768 A25 18 23 0 1 55.987 20.232 A25 18 23 0 1 102.013 39.768 Z"/><g clip-path="url(#thanksRings-front)"><path d="M69.013 20.232 A25 18 -23 0 1 22.987 39.768 A25 18 -23 0 1 69.013 20.232 Z" stroke="#fbf7ee" stroke-width="5.1"/><path d="M69.013 20.232 A25 18 -23 0 1 22.987 39.768 A25 18 -23 0 1 69.013 20.232 Z"/></g></g></svg></div>
-<p class="change-note" data-t="changeNote">Iritziz aldatzen baduzu edo daturen bat aldatu behar baduzu, bete berriro formularioa izen-abizen berekin, eta mesedez jakinarazi Olaiari edo Alejandrori.</p>
+<p class="change-note" data-t="changeNote">Iritziz aldatzen baduzu edo daturen bat aldatu behar baduzu, bete berriro formularioa izen-abizen berekin eta, mesedez, jakinarazi iezaiozu Olaiari edo Alejandrori.</p>
 <p class="reminder-confirm" id="reminderConfirm" hidden data-t="reminderConfirm">Ezkontzaren bezperan informazio guztia jasoko duzu posta elektronikoz.</p>
 <p class="pv" id="pv" hidden data-t="pv">Aurrebista: erantzun hau oraindik ez da inon gordetzen.</p>
 <button type="button" class="send accept" id="acceptConfirmation" data-t="accept" autofocus>Onartu</button>
@@ -204,7 +204,7 @@ const BUS_ORIGINS = ['Bermeo','Bilbao']; // Mantener sincronizado con ORIGENES e
       eName:'Idatzi zure izena eta bi abizenak, mesedez.', eAtt:'Esan iezaguzu etorriko zaren ala ez.', eWho:'Esan iezaguzu norekin etorriko zaren.', eComp:'Bikotekidearen izena edo bi abizenetako bat falta da.',
       eSend:'Ezin izan dugu baieztatu erantzuna gorde denik. Saiatu berriro geroago datu berekin.',
       okYes:n=>`Eskerrik asko, ${n}!!`, okNo:n=>`Eskerrik asko abisatzeagatik, ${n}`, seeOne:'Apirilaren 23an ikusiko gara!', seeMany:k=>'Apirilaren 23an ikusiko gara!',
-      miss:'Faltan botako zaitugu.', done:'Erantzuna bidalita.', accept:'Onartu', editResponse:'Erantzuna aldatu', changeNote:'Iritziz aldatzen baduzu edo daturen bat aldatu behar baduzu, bete berriro formularioa izen-abizen berekin, eta mesedez jakinarazi Olaiari edo Alejandrori.', pv:'Aurrebista: erantzun hau oraindik ez da inon gordetzen.'
+      miss:'Faltan botako zaitugu.', done:'Erantzuna bidalita.', accept:'Onartu', editResponse:'Erantzuna aldatu', changeNote:'Iritziz aldatzen baduzu edo daturen bat aldatu behar baduzu, bete berriro formularioa izen-abizen berekin eta, mesedez, jakinarazi iezaiozu Olaiari edo Alejandrori.', pv:'Aurrebista: erantzun hau oraindik ez da inon gordetzen.'
     }
   };
   const $ = i => document.getElementById(i);
