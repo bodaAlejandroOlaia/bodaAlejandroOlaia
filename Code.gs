@@ -1,4 +1,4 @@
-// Web de la boda de Alejandro y Olaia.
+// Web de la boda de Olaia y Alejandro.
 // Guarda cada confirmación en la pestaña "Respuestas", recalcula la pestaña "Resumen"
 // y manda un correo de aviso con los totales del momento.
 
@@ -11,7 +11,9 @@ const SUMMARY_NAME = 'Resumen';
 const GUESTS_NAME = 'Invitados';
 const SONGS_NAME = 'Canciones';
 const RANK_NAME = 'Canciones · resumen';
-const MENUS = {normal: 'Normal', vegetariano: 'Vegetariano', infantil: 'Infantil', embarazada: 'Embarazada'};
+const MENUS = {normal: 'Normal', vegetariano: 'Vegetariano', infantil: 'Infantil', embarazada: 'Embarazada'}; // Las dos últimas solo se conservan para respuestas históricas.
+const MENUS_NUEVOS = ['normal','vegetariano'];
+const MAX_CANCIONES = 3;
 const HEADERS = ['Fecha', 'Nombre', 'Asistencia', 'Autobús a la iglesia', 'Origen autobús', 'Su menú', 'Con',
                  'Acompañantes', 'Total personas', 'Adultos', 'Niños', 'Menú normal', 'Menú vegetariano',
                  'Menú infantil', 'Menú embarazada', 'Alergias', 'Mensaje', 'Recordatorio', 'Correo electrónico', 'Idioma', 'Nombre de pila', 'Recordatorio enviado', 'Canciones JSON', 'Recibo'];
@@ -37,7 +39,7 @@ function doPost(e) {
     const si = d.asistencia === 'Sí';
     const principal = validarNombre(d.nombre_partes);
     const acompanantes = si ? d.acompanantes_detalle : [];
-    if (!Array.isArray(acompanantes) || acompanantes.length > 19) throw new Error('Acompañantes inválidos');
+    if (!Array.isArray(acompanantes) || acompanantes.length > 1) throw new Error('Acompañantes inválidos');
     if (si && !['Solo/a','Acompañado/a'].includes(d.con)) throw new Error('Grupo inválido');
     if (si && ((d.con === 'Solo/a') !== (acompanantes.length === 0))) throw new Error('Grupo incoherente');
     if (si && !['Sí','No'].includes(d.autobus_iglesia)) throw new Error('Autobús inválido');
@@ -133,7 +135,7 @@ function hojaRespuestas() {
   if (sh.getMaxColumns() < HEADERS.length) sh.insertColumnsAfter(sh.getMaxColumns(), HEADERS.length - sh.getMaxColumns());
   if (sh.getLastRow() === 0) sh.appendRow(HEADERS);
   const cab = sh.getRange(1, 1, 1, HEADERS.length).getValues()[0];
-  if(cab.join('|')!==HEADERS.join('|')) throw new Error('Cabeceras distintas: usa una hoja NUEVA de Alejandro y Olaia, no la hoja de otra boda.');
+  if(cab.join('|')!==HEADERS.join('|')) throw new Error('Cabeceras distintas: usa una hoja NUEVA de Olaia y Alejandro, no la hoja de otra boda.');
   sh.setFrozenRows(1);
   sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
   return sh;
@@ -196,13 +198,12 @@ function actualizarResumen() {
     ['Respuestas "no"', r.no],
     ['', ''],
     ['Personas que vienen', r.personas],
-    ['Adultos', r.adultos],
-    ['Niños', r.ninos],
+    ...(r.ninos ? [['Adultos (según menú)', r.adultos], ['Niños (según menú antiguo)', r.ninos]] : []),
     ['', ''],
     ['Menú normal', r.normal],
     ['Menú vegetariano', r.vegetariano],
-    ['Menú infantil', r.infantil],
-    ['Menú embarazada', r.embarazada],
+    ...(r.infantil ? [['Menú infantil (anterior)', r.infantil]] : []),
+    ...(r.embarazada ? [['Menú embarazada (anterior)', r.embarazada]] : []),
     ['', ''],
     ['Autobús a la iglesia (personas)', ''],
     ...r.buses.map(b=>[clean(b.origen,100),b.plazas]),
@@ -294,14 +295,14 @@ function avisar(f, r) {
   const nombre = f.nombre.replace(/^'/, '');
   const si = f.asistencia === 'Sí';
   const asunto = si
-    ? `Alejandro y Olaia: ${nombre} viene (${f.total} ${f.total === 1 ? 'persona' : 'personas'})`
-    : `Alejandro y Olaia: ${nombre} no puede venir`;
+    ? `Olaia y Alejandro: ${nombre} viene (${f.total} ${f.total === 1 ? 'persona' : 'personas'})`
+    : `Olaia y Alejandro: ${nombre} no puede venir`;
   const L = [`Nombre: ${nombre}`, `Asistencia: ${f.asistencia}`];
   if (si) {
     L.push(`Autobús a la iglesia: ${f.autobus === 'Sí' ? 'Sí, desde ' + f.origen : 'No'}`);
     L.push(`Su menú: ${f.su_menu}`, `Viene: ${f.con}`);
     if (f.acompanantes) L.push(`Acompañantes: ${f.acompanantes}`);
-    L.push(`Total: ${f.total} (normal ${f.normal}, vegetariano ${f.vegetariano}, infantil ${f.infantil}, embarazada ${f.embarazada})`);
+    L.push(`Total: ${f.total} (normal ${f.normal}, vegetariano ${f.vegetariano})`);
     if (f.recordatorio === 'Sí') L.push('Recordatorio solicitado (' + f.idioma + ')');
     if (f.alergias) L.push(`Alergias: ${f.alergias}`);
   }
@@ -309,8 +310,8 @@ function avisar(f, r) {
   if(f.canciones.length) L.push('Canciones: '+f.canciones.map(c=>c.title+' — '+c.artist).join('; '));
   L.push('', 'Totales hasta ahora',
     `Respuestas: ${r.respuestas}${r.invitaciones ? ` de ${r.invitaciones} invitaciones` : ''} (sí ${r.si}, no ${r.no})`,
-    `Personas: ${r.personas} (adultos ${r.adultos}, niños ${r.ninos})`,
-    `Menús: normal ${r.normal}, vegetariano ${r.vegetariano}, infantil ${r.infantil}, embarazada ${r.embarazada}`,
+    `Personas: ${r.personas}`,
+    `Menús: normal ${r.normal}, vegetariano ${r.vegetariano}`+(r.infantil?', infantil (anterior) '+r.infantil:'')+(r.embarazada?', embarazada (anterior) '+r.embarazada:''),
     `Autobús a la iglesia: ${r.buses.map(b=>b.plazas+' desde '+b.origen).join(', ') || '0 plazas'}`,
     '', `Hoja con todo: ${libroBoda().getUrl()}`);
   try {
@@ -347,7 +348,7 @@ function validarNombre(p) {
   return {nombre:valores[0], completo:valores.join(' ')};
 }
 function validarMenu(m) {
-  if (!Object.prototype.hasOwnProperty.call(MENUS,m)) throw new Error('Menú inválido');
+  if (!MENUS_NUEVOS.includes(m)) throw new Error('Menú inválido');
   return m;
 }
 function correoValido(v) {
@@ -362,7 +363,7 @@ const MAPA_OLAGORTA = 'https://www.google.com/maps/search/?api=1&query=Olagorta%
 // Rutas y horarios provisionales; confirmar antes de enviar el recordatorio.
 const TRANSPORTE = {
   es:{ida:'Salidas previstas desde Bermeo y Bilbao. Paradas y horarios pendientes de confirmar.',vuelta:'23:00 y 01:00 h (horarios provisionales).'},
-  eu:{ida:'Bermeotik eta Bilbotik irtetea aurreikusten da. Geltokiak eta ordutegiak baieztatzeko dagoz.',vuelta:'23:00 eta 01:00 (behin-behineko ordutegiak).'}
+  eu:{ida:'Bermeotik eta Bilbotik irtetea aurreikusten da. Geltokiak eta ordutegiak baieztatzeko daude.',vuelta:'23:00 eta 01:00 (behin-behineko ordutegiak).'}
 };
 // IDs de archivos de Google Drive accesibles por la cuenta que ejecuta Apps Script.
 // PNG de los bocetos incluidos en el ZIP; CABECERA es opcional, con Brittany.
@@ -373,8 +374,8 @@ function configurarHoja(){
   PropertiesService.getScriptProperties().setProperty('BODA_SHEET_ID',ss.getId());
   hojaRespuestas(); actualizarResumen();
 }
-function validarCanciones(list){
-  if(!Array.isArray(list)||list.length>10)throw new Error('Canciones inválidas');
+function validarCanciones(list,max=MAX_CANCIONES){
+  if(!Array.isArray(list)||list.length>max)throw new Error('Canciones inválidas');
   return list.map(c=>{
     if(!c||typeof c.title!=='string'||typeof c.artist!=='string')throw new Error('Canción inválida');
     const title=c.title.trim(),artist=c.artist.trim();
@@ -383,7 +384,7 @@ function validarCanciones(list){
   }).filter((c,i,a)=>a.findIndex(x=>clave(x.title)===clave(c.title)&&clave(x.artist)===clave(c.artist))===i);
 }
 function leerCanciones(r){
-  try{return validarCanciones(JSON.parse(r[COL['Canciones JSON']]||'[]'));}catch(e){return [];}
+  try{return validarCanciones(JSON.parse(r[COL['Canciones JSON']]||'[]'),10);}catch(e){return [];}
 }
 function actualizarCanciones(vienen){
   const ss=libroBoda(), sh=ss.getSheetByName(SONGS_NAME)||ss.insertSheet(SONGS_NAME), ranking=ss.getSheetByName(RANK_NAME)||ss.insertSheet(RANK_NAME);
@@ -445,7 +446,7 @@ function enviarRecordatorios() {
       const correo = String(r[COL['Correo electrónico']]).replace(/^'/,'').trim();
       const email = construirCorreo(r[COL['Idioma']], r[COL['Nombre de pila']] || r[COL['Nombre']], r[COL['Autobús a la iglesia']] === 'Sí' ? r[COL['Origen autobús']] : '', media.cid);
       try {
-        MailApp.sendEmail({to:correo, subject:email.subject, body:email.body, htmlBody:email.html, name:'Alejandro & Olaia', inlineImages:media.blobs});
+        MailApp.sendEmail({to:correo, subject:email.subject, body:email.body, htmlBody:email.html, name:r[COL['Idioma']]==='eu'?'Olaia eta Alejandro':'Olaia y Alejandro', inlineImages:media.blobs});
         cuota--;
       } catch (e) {
         pendientes++;
@@ -489,27 +490,27 @@ function construirCorreo(idioma,nombre,origen,imagenes){
   const eu=idioma==='eu', h=escapeHtml, lang=eu?'eu':'es', media=imagenes||{};
   const nombrePila=String(nombre||'').replace(/^'/,'').trim();
   const t=eu?{
-    subject:'Bihar ezkonduko gara! · Alejandro eta Olaia', pareja:'Alejandro eta Olaia', titulo:'Bihar da egun handia!',
-    saludo:'Kaixo, '+nombrePila+'!', intro:'Irrikitan gagoz bihar zugaz egun berezi hau ospatzeko. Hona hemen informazioa, dana eskura izan daizun.',
-    fecha:'2027ko apirilaren 23a, barikua', ceremonia:'Zeremonia', iglesia:'Andra Mari Eliza · Getxo', fiesta:'Bazkaria', despues:'Zeremoniaren ostean', mapa:'Nola heldu',
-    bus:'Autobusa', pedido:o=>'Zure taldearentzat autobusa eskatu dozu hemendik: '+o+'.', consultar:'Irteerako lekua eta ordua Alejandro edo Olaiagaz baieztatu, mesedez.', ida:'Joateko autobusa', vuelta:'Itzulerako autobusak',
-    cierre:'Etorri gozatzeko, dantzatzeko eta ospatzeko gogoz!', despedida:'Bihar arte!', abrazo:'Besarkada bat,', pie:'Oroigarri hau eskatu zendualako jaso dozu.', web:'Gonbidapena ikusi'
+    subject:'Bihar ezkonduko gara! · Olaia eta Alejandro', pareja:'Olaia eta Alejandro', titulo:'Bihar da egun handia!',
+    saludo:'Kaixo, '+nombrePila+'!', intro:'Irrikitan gaude bihar zurekin egun berezi hau ospatzeko. Hona hemen informazio guztia, eskura izan dezazun.',
+    fecha:'2027ko apirilaren 23a, ostirala', ceremonia:'Zeremonia', iglesia:'Andra Mari Eliza · Getxo', fiesta:'Bazkaria', despues:'Zeremoniaren ondoren', mapa:'Nola heldu',
+    bus:'Autobusa', pedido:o=>'Autobusa eskatu duzu hemendik: '+o+'.', consultar:'Mesedez, baieztatu irteerako lekua eta ordua Olaiarekin edo Alejandrorekin.', ida:'Joateko autobusa', vuelta:'Itzulerako autobusak',
+    cierre:'Etorri gozatzeko, dantzatzeko eta ospatzeko gogoz!', despedida:'Bihar arte!', abrazo:'Besarkada bat,', pie:'Mezu oroigarri hau eskatu zenuelako jaso duzu.', web:'Gonbidapena ikusi'
   }:{
-    subject:'¡Mañana nos casamos! · Alejandro y Olaia', pareja:'Alejandro y Olaia', titulo:'¡Mañana es el gran día!',
+    subject:'¡Mañana nos casamos! · Olaia y Alejandro', pareja:'Olaia y Alejandro', titulo:'¡Mañana es el gran día!',
     saludo:'¡Hola, '+nombrePila+'!', intro:'¡Ya no queda nada! Mañana nos casamos y estamos deseando compartir este día tan especial contigo. Te recordamos los lugares y horarios para que tengas toda la información a mano.',
     fecha:'Viernes, 23 de abril de 2027', ceremonia:'La ceremonia', iglesia:'Iglesia de Andra Mari · Getxo', fiesta:'La celebración', despues:'Después de la ceremonia', mapa:'Cómo llegar',
-    bus:'Autobuses', pedido:o=>'Has solicitado autobús para tu grupo desde '+o+'.', consultar:'Por favor, confirma el punto y la hora de salida con Alejandro u Olaia.', ida:'Autobús de ida', vuelta:'Autobuses de vuelta',
+    bus:'Autobuses', pedido:o=>'Has solicitado autobús para tu grupo desde '+o+'.', consultar:'Por favor, confirma el punto y la hora de salida con Olaia o Alejandro.', ida:'Autobús de ida', vuelta:'Autobuses de vuelta',
     cierre:'¡Ven con ganas de disfrutar, bailar y celebrar!', despedida:'¡Nos vemos mañana!', abrazo:'Un abrazo,', pie:'Recibes este mensaje porque solicitaste el recordatorio.', web:'Consultar la invitación'
   };
   const trans=TRANSPORTE[lang], origenRaw=String(origen||'').replace(/^'/,'').trim(), o=eu&&origenRaw==='Bilbao'?'Bilbo':origenRaw;
   const img=(k,alt,w)=>media[k]?'<img src="'+h(media[k])+'" alt="'+h(alt)+'" width="'+w+'" style="display:block;width:100%;max-width:'+w+'px;height:auto;margin:0 auto;border:0;outline:none">':'';
-  const cab=media.cabecera?img('cabecera','Alejandro & Olaia',330):'<div style="font-family:Georgia,serif;font-style:italic;font-size:34px;line-height:1.2;color:#4a2e1e">Alejandro &amp; Olaia</div>';
+  const cab=media.cabecera?img('cabecera',t.pareja,330):'<div style="font-family:Georgia,serif;font-style:italic;font-size:34px;line-height:1.2;color:#4a2e1e">'+h(t.pareja)+'</div>';
   const rings=img('alianzas','',85);
   const btn=(url,txt)=>'<table role="presentation" align="center" cellpadding="0" cellspacing="0" style="margin:15px auto 0"><tr><td style="border:1px solid #4a2e1e;border-radius:4px"><a href="'+h(url)+'" style="display:inline-block;padding:10px 24px;color:#4a2e1e;text-decoration:none;font-size:14px">'+h(txt)+'</a></td></tr></table>';
   const section=(title,body)=>'<tr><td style="padding:25px 12px;border-top:1px solid #d5c5b3;text-align:center"><div style="font-size:23px;margin:0 0 8px;font-weight:normal">'+h(title)+'</div>'+body+'</td></tr>';
   const p=text=>'<p style="font-size:16px;line-height:1.65;margin:10px 0">'+h(text)+'</p>';
   const infoBus=(o?p(t.pedido(o)):'')+(trans.ida?p(t.ida+': '+trans.ida):o?p(t.consultar):'')+(trans.vuelta?p(t.vuelta+': '+trans.vuelta):'');
-  const html='<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;padding:0;background:#f0e9dd;color:#4a2e1e;font-family:Marcellus,Georgia,serif"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f0e9dd"><tr><td align="center" style="padding:18px 8px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#fbf7ee" style="max-width:560px;border:1px solid #dfd1bd;color:#4a2e1e;font-family:Marcellus,Georgia,serif;text-align:center"><tr><td style="padding:36px 23px 24px"><div style="font-size:12px;letter-spacing:4px;margin:0 0 20px">23 · 04 · 2027</div>'+cab+'<div style="margin:18px auto 12px">'+rings+'</div><div style="font-size:25px;line-height:1.3;margin:18px 0 20px">'+h(t.titulo)+'</div>'+p(t.saludo)+p(t.intro)+'</td></tr><tr><td style="padding:0 22px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">'+
+  const html='<!doctype html><html lang="'+lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;padding:0;background:#f0e9dd;color:#4a2e1e;font-family:Marcellus,Georgia,serif"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f0e9dd"><tr><td align="center" style="padding:18px 8px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#fbf7ee" style="max-width:560px;border:1px solid #dfd1bd;color:#4a2e1e;font-family:Marcellus,Georgia,serif;text-align:center"><tr><td style="padding:36px 23px 24px"><div style="font-size:12px;letter-spacing:4px;margin:0 0 20px">2027.04.23</div>'+cab+'<div style="margin:18px auto 12px">'+rings+'</div><div style="font-size:25px;line-height:1.3;margin:18px 0 20px">'+h(t.titulo)+'</div>'+p(t.saludo)+p(t.intro)+'</td></tr><tr><td style="padding:0 22px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">'+
     section(t.ceremonia,img('iglesia',t.iglesia,340)+'<div style="font-size:23px;margin-top:8px">13:00 h</div>'+p(t.iglesia)+btn(MAPA_IGLESIA,t.mapa))+
     section(t.fiesta,img('olagorta','Olagorta',340)+'<div style="font-size:23px;margin-top:8px">Olagorta</div>'+p(t.despues)+btn(MAPA_OLAGORTA,t.mapa))+
     (infoBus?section(t.bus,infoBus):'')+
@@ -540,6 +541,6 @@ function enviarPrueba(idioma) {
   if (!to) throw new Error('No se puede determinar el correo de tu cuenta');
   const media=cargarImagenes();
   const email = construirCorreo(idioma,'Ane','',media.cid);
-  MailApp.sendEmail({to,subject:'[PRUEBA] '+email.subject,body:email.body,htmlBody:email.html,name:'Alejandro & Olaia',inlineImages:media.blobs});
+  MailApp.sendEmail({to,subject:'[PRUEBA] '+email.subject,body:email.body,htmlBody:email.html,name:idioma==='eu'?'Olaia eta Alejandro':'Olaia y Alejandro',inlineImages:media.blobs});
 }
 

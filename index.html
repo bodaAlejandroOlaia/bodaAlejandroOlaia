@@ -1,4 +1,4 @@
-<!doctype html><html lang="eu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#fbf7ee"><title>Alejandro eta Olaia</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap"><style>.rsvp{margin-top:12px;scroll-margin-top:24px}
+<!doctype html><html lang="eu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#fbf7ee"><title>Olaia eta Alejandro</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&display=swap"><style>.rsvp{margin-top:12px;scroll-margin-top:24px}
 .rsvp h2{font-size:38px;color:var(--green)}
 .rsvp .sub{margin:6px 0 5px}
 .rsvp-deadline{margin:0 auto 20px;max-width:32ch;color:var(--green);font-size:17px;font-style:italic;line-height:1.4}
@@ -79,7 +79,7 @@ h1{font-size:clamp(34px,8vw,48px);margin:18px 0 5px}
 @media(max-width:410px){.song-row{grid-template-columns:1fr 44px}.song-row input:nth-child(2){grid-row:2}.song-row .x{grid-column:2;grid-row:1/3}}
 #songs .song-row:only-child .x{visibility:hidden}.song-add{font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:4px;padding:9px 16px;cursor:pointer}.song-add:disabled{opacity:.5}
 .thx .rings{margin:18px auto}.thx h3{font-size:36px}@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
-</style></head><body><main class="sheet"><div class="lang" role="group" aria-label="Hizkuntza / Idioma"><button type="button" data-l="eu" aria-pressed="true">Euskara</button><button type="button" data-l="es" aria-pressed="false">Castellano</button></div><header><h1>Alejandro &amp; Olaia</h1><p class="date">23 · 04 · 2027</p><div class="rings"><svg viewBox="0 0 120 48" width="104" height="43" aria-hidden="true"><g fill="none" stroke="#4a2e1e" stroke-width="1.6"><ellipse cx="49" cy="24" rx="14" ry="19" transform="rotate(-35 49 24)"/><ellipse cx="71" cy="24" rx="14" ry="19" transform="rotate(35 71 24)"/><path d="M56 10 Q64 16 64 24" stroke="#fbf7ee" stroke-width="5"/><path d="M56 10 Q64 16 64 24"/></g></svg></div></header><p class="preview-banner" id="preview" hidden></p><section class="rsvp" id="rsvp">
+</style></head><body><main class="sheet"><div class="lang" role="group" aria-label="Hizkuntza / Idioma"><button type="button" data-l="eu" aria-pressed="true">Euskara</button><button type="button" data-l="es" aria-pressed="false">Castellano</button></div><header><h1 data-t="sign">Olaia eta Alejandro</h1><p class="date" data-t="dateLine">Data: 2027.04.23</p><div class="rings"><svg viewBox="0 0 120 48" width="104" height="43" aria-hidden="true"><g fill="none" stroke="#4a2e1e" stroke-width="1.6"><ellipse cx="49" cy="24" rx="14" ry="19" transform="rotate(-35 49 24)"/><ellipse cx="71" cy="24" rx="14" ry="19" transform="rotate(35 71 24)"/><path d="M56 10 Q64 16 64 24" stroke="#fbf7ee" stroke-width="5"/><path d="M56 10 Q64 16 64 24"/></g></svg></div></header><p class="preview-banner" id="preview" hidden></p><section class="rsvp" id="rsvp">
 <h2 data-t="q">Etorriko zara?</h2>
 <p class="sub" data-t="sub">Esan iezaguzu etorriko zaren ala ez.</p>
 <p class="rsvp-deadline" id="deadline" hidden></p>
@@ -92,11 +92,11 @@ h1{font-size:clamp(34px,8vw,48px);margin:18px 0 5px}
 </div>
 <input type="text" id="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
 <div class="choice" role="group" id="attg" aria-label="Etorrera">
-<button type="button" class="opt" id="yes" aria-pressed="false" data-t="yes">Bai joango naz</button>
-<button type="button" class="opt" id="no" aria-pressed="false" data-t="no">Ezin naz joan</button>
+<button type="button" class="opt" id="yes" aria-pressed="false" data-t="yes">Bai, joango naiz</button>
+<button type="button" class="opt" id="no" aria-pressed="false" data-t="no">Ezin naiz joan</button>
 </div>
 <div id="siB" hidden>
-<p class="lab" id="busLabel" data-t="busQ">Autobusik behar dozu Elizara heltzeko?</p>
+<p class="lab" id="busLabel" data-t="busQ">Autobusik behar duzu elizara heltzeko?</p>
 <div class="seg" id="busChoice" role="group" aria-labelledby="busLabel">
 <button type="button" data-bus="si" aria-pressed="false" data-t="busYes">Bai</button>
 <button type="button" data-bus="no" aria-pressed="false" data-t="busNo">Ez</button>
@@ -107,29 +107,23 @@ h1{font-size:clamp(34px,8vw,48px);margin:18px 0 5px}
 <button type="button" data-origin="Bermeo" aria-pressed="false">Bermeo</button>
 <button type="button" data-origin="Bilbao" aria-pressed="false" data-t="bilbao">Bilbo</button>
 </div>
-<p class="bus-note" data-t="originProvisional">Irteerak eta ordutegiak baieztatzeko dagoz.</p>
-<p class="bus-note" data-t="busNote">Autobusa behar dozula markatzen badozu, zuretzat eta zugaz datozen guztientzat lekua gordeko dogu. Guztiok autobusez joango ez bazarie, mesedez, abisatu Alejandrori edo Olaiari.</p>
+<p class="bus-note" data-t="originProvisional">Irteerak eta ordutegiak baieztatzeko daude.</p>
+<p class="bus-note" data-t="busNote">Autobusa behar duzula adierazten baduzu, zuretzat eta zure bikotekidearentzat ere (etortzen bada) lekua gordeko dugu. Bietako batek bakarrik behar badu autobusa, mesedez, jakinarazi Olaiari edo Alejandrori.</p>
 </div>
 <p class="bus-note" data-t="returnTimes">Itzulerako autobusak: 23:00 eta 01:00 (behin-behineko ordutegiak).</p>
 <p class="lab" data-t="menuMe">Zure menua aukeratu</p>
 <div class="seg" id="mymenu" role="group">
 <button type="button" data-m="normal" aria-pressed="true" data-t="normal">Arrunta</button>
 <button type="button" data-m="vegetariano" aria-pressed="false" data-t="veg">Begetarianoa</button>
-<button type="button" data-m="infantil" aria-pressed="false" data-t="kidMenu">Haurrena</button>
-<button type="button" data-m="embarazada" aria-pressed="false" data-t="pregMenu">Haurdunentzat</button>
 </div>
-<p class="lab" data-t="who">Nogaz etorriko zara?</p>
+<p class="lab" data-t="who">Norekin etorriko zara?</p>
 <div class="pills" id="pills">
-<button type="button" class="pill" data-w="solo" aria-pressed="false" data-t="solo">Bakarrik noa</button>
-<button type="button" class="pill" data-w="acomp" aria-pressed="false" data-t="acomp">Norbaitegaz noa</button>
+<button type="button" class="pill" data-w="acomp" aria-pressed="false" data-t="acomp">Bikotekidearekin joango naiz</button>
+<button type="button" class="pill" data-w="solo" aria-pressed="false" data-t="solo">Bakarrik joango naiz</button>
 </div>
 <div id="comp"></div>
-<div class="adds" id="adds" hidden>
-<button type="button" class="link" id="add" data-t="add">+ Beste pertsona bat gehitu</button>
-<button type="button" class="link" id="addKid" data-t="addKid">+ Haur bat gehitu</button>
-</div>
-<label for="al" data-t="al">Alergiak edo intolerantziak (aukerakoa)</label>
-<textarea id="al" maxlength="500" rows="2" data-tp="alPh" placeholder="Zureak edo zugaz datorrenarenak"></textarea>
+<label for="al" data-t="al">Alergiak eta intolerantziak (Zeureak eta bikotekidearenak)</label>
+<textarea id="al" maxlength="500" rows="2" data-tp="alPh" placeholder="Aukerakoa"></textarea>
 <section class="music" aria-labelledby="musicTitle">
 <div class="disco-stage" id="discoStage">
 <span class="disco-spark" style="top:32%;left:18%">✧</span><span class="disco-spark" style="top:58%;left:8%;animation-delay:.2s">✦</span><span class="disco-spark" style="top:20%;right:15%;animation-delay:.3s">✦</span><span class="disco-spark" style="top:70%;right:18%;animation-delay:.1s">✧</span>
@@ -138,18 +132,18 @@ h1{font-size:clamp(34px,8vw,48px);margin:18px 0 5px}
 <h3 id="musicTitle" data-t="musicTitle">Musika ez dadila gelditu!</h3>
 <p data-t="musicText">Zein abesti ezin da falta gure ezkontzan?</p>
 <div id="songs"></div><button type="button" class="song-add" id="addSong" data-t="addSong">+ Beste abesti bat gehitu</button>
-<p class="disco-hint" data-t="optional">Aukerakoa</p></section>
+<p class="disco-hint" data-t="optional">Aukerakoa · Gehienez 3 abesti</p></section>
 </div>
 <div id="noB" hidden>
 <label for="ms" data-t="ms">Mezuren bat utzi nahi diguzu? (aukerakoa)</label>
 <textarea id="ms" maxlength="500" rows="3"></textarea>
 </div>
 <div class="reminder" id="reminderBlock" hidden>
-  <label class="reminder-check"><input id="reminderOpt" type="checkbox"><span data-t="reminderOpt">Ezkontza bezperan oroigarri bat jaso nahi dot (aukerakoa).</span></label>
+  <label class="reminder-check"><input id="reminderOpt" type="checkbox"><span data-t="reminderOpt">Ezkontzaren bezperan mezu oroigarri bat jaso nahi dut</span></label>
   <div id="emailBlock" hidden>
     <label for="email" data-t="emailLabel">Zure helbide elektronikoa</label>
     <input id="email" type="email" autocomplete="email" maxlength="254" placeholder="zure@email.com">
-    <small data-t="emailPrivacy">Ezkontzako oroigarria bidaltzeko bakarrik erabiliko dogu.</small>
+    <small data-t="emailPrivacy">Ezkontzako mezu oroigarria bidaltzeko bakarrik erabiliko dugu.</small>
   </div>
 </div>
 <p class="err" id="err" role="alert"></p>
@@ -161,48 +155,49 @@ h1{font-size:clamp(34px,8vw,48px);margin:18px 0 5px}
 <h3 id="tt"></h3>
 <p id="tp"></p>
 <div id="celebrationPhoto" class="rings" hidden><svg viewBox="0 0 120 48" width="104" height="43" aria-hidden="true"><g fill="none" stroke="#4a2e1e" stroke-width="1.6"><ellipse cx="49" cy="24" rx="14" ry="19" transform="rotate(-35 49 24)"/><ellipse cx="71" cy="24" rx="14" ry="19" transform="rotate(35 71 24)"/><path d="M56 10 Q64 16 64 24" stroke="#fbf7ee" stroke-width="5"/><path d="M56 10 Q64 16 64 24"/></g></svg></div>
-<p class="change-note" data-t="changeNote">Iritziz aldatzen badozu edo daturen bat aldatu behar badozu, bete barriz formularioa izen-abizen berberakaz, eta Alejandro edo Olaia abisatu mesedez.</p>
-<p class="reminder-confirm" id="reminderConfirm" hidden data-t="reminderConfirm">Ezkontza bezperan informazio guztia jasoko dozu posta elektronikoz.</p>
+<p class="change-note" data-t="changeNote">Iritziz aldatzen baduzu edo daturen bat aldatu behar baduzu, bete berriro formularioa izen-abizen berekin, eta mesedez jakinarazi Olaiari edo Alejandrori.</p>
+<p class="reminder-confirm" id="reminderConfirm" hidden data-t="reminderConfirm">Ezkontzaren bezperan informazio guztia jasoko duzu posta elektronikoz.</p>
 <p class="pv" id="pv" hidden data-t="pv">Aurrebista: erantzun hau oraindik ez da inon gordetzen.</p>
 <button type="button" class="send accept" id="acceptConfirmation" data-t="accept" autofocus>Onartu</button>
 </dialog>
 </section></main><script>
 {
-const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwOiU21_8JjD0FQPBhh5BozRqFRFF1BB-BEdmHIYMgabXiddFwunOk-l-ZXaxgQ77A/exec'; // Aplicación web de Alejandro y Olaia.
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwOiU21_8JjD0FQPBhh5BozRqFRFF1BB-BEdmHIYMgabXiddFwunOk-l-ZXaxgQ77A/exec'; // Aplicación web de Olaia y Alejandro.
 const DEADLINE = {es:'Fecha límite para confirmar: 31 de enero de 2027.',eu:'Erantzuteko azken eguna: 2027ko urtarrilaren 31.'};
+const MAX_SONGS = 3;
 const BUS_ORIGINS = ['Bermeo','Bilbao']; // Mantener sincronizado con ORIGENES en Code.gs.
   const T = {
     es: {
-      discoHint:'¡TOCA LA BOLA!', musicTitle:'¡Que no pare la música!', musicText:'¿Qué canción no puede faltar en nuestra boda? Ayúdanos a crear la banda sonora de ese día.', addSong:'+ Añadir otra canción', song:'Título de la canción', artist:'Artista o grupo', optional:'Opcional', eSong:'Completa el título y el artista de cada canción o elimina la fila.', removeSong:'Quitar canción', originPh:'Localidad o parada', deadlinePrefix:'Confirma antes del ', preview:'Modo de prueba: no se guardan las respuestas.', animate:'Animar bola de discoteca',
+      discoHint:'¡TOCA LA BOLA!', musicTitle:'¡Que no pare la música!', musicText:'¿Qué canción no puede faltar en nuestra boda? Ayúdanos a crear la banda sonora de ese día.', addSong:'+ Añadir otra canción', song:'Título de la canción', artist:'Artista o grupo', optional:'Opcional · Máximo 3 canciones', eSong:'Completa el título y el artista de cada canción o elimina la fila.', eSongLimit:'Puedes sugerir un máximo de 3 canciones.', removeSong:'Quitar canción', originPh:'Localidad o parada', deadlinePrefix:'Confirma antes del ', preview:'Modo de prueba: no se guardan las respuestas.', animate:'Animar bola de discoteca',
 
-      doc:'Alejandro y Olaia · 23 de abril de 2027', dateLine:'Diciembre de 2026', sign:'Alejandro y Olaia', hello:'Queridos amigos y familia:',
+      doc:'Olaia y Alejandro · 23 de abril de 2027', dateLine:'Fecha: 2027.04.23', sign:'Olaia y Alejandro', hello:'Queridos amigos y familia:',
       q:'¿Vienes?', sub:'Cuéntanos si podrás estar.', name:'Tu nombre y apellidos', att:'Asistencia',
-      yes:'¡Sí, iré!', no:'No puedo ir', busQ:'¿Necesitas autobús para llegar a la iglesia?', busYes:'Sí', busNo:'No', busOrigin:'¿Desde dónde?', bilbao:'Bilbao', originProvisional:'Salidas y horarios pendientes de confirmar.', returnTimes:'Autobuses de vuelta: 23:00 y 01:00 h (horarios provisionales).', busNote:'Si marcas que necesitas autobús, contaremos una plaza para ti y para cada persona que venga contigo. Si no vais todos en autobús, por favor, avisa a Alejandro u Olaia.', eBus:'Dinos si necesitas autobús para llegar a la iglesia.', eOrigin:'Selecciona desde dónde necesitas el autobús.', who:'¿Con quién vienes?', solo:'Voy solo/a', pareja:'Con mi pareja', grupo:'Con más personas',
-      add:'+ Añadir otra persona', acomp:'Voy acompañado/a', addKid:'+ Añadir un niño/a', personN:i=>`Persona ${i}`, namePh:'Nombre y apellidos', eNone:'Añade al menos a una persona o marca «Voy solo/a».', menuMe:'Elige tu menú', normal:'Normal', veg:'Vegetariano', kidMenu:'Infantil', pregMenu:'Embarazadas', menuOf:i=>`Menú de la persona ${i}`, partner:'Nombre de tu pareja', person:i=>`Nombre de la persona ${i}`, remove:i=>`Quitar persona ${i}`,
-      al:'Alergias o intolerancias (opcional)', alPh:'Tuyas o de quien venga contigo', ms:'¿Quieres dejarnos un mensaje? (opcional)',
+      yes:'¡Sí, iré!', no:'No puedo ir', busQ:'¿Necesitas autobús para llegar a la iglesia?', busYes:'Sí', busNo:'No', busOrigin:'¿Desde dónde?', bilbao:'Bilbao', originProvisional:'Salidas y horarios pendientes de confirmar.', returnTimes:'Autobuses de vuelta: 23:00 y 01:00 h (horarios provisionales).', busNote:'Si marcas que necesitas autobús, contaremos una plaza para ti y otra para tu pareja, si viene. Si solo uno necesita autobús, avisa a Olaia o Alejandro, por favor.', eBus:'Dinos si necesitas autobús para llegar a la iglesia.', eOrigin:'Selecciona desde dónde necesitas el autobús.', who:'¿Con quién vienes?', solo:'Voy solo/a',
+      acomp:'Voy con mi pareja', personN:i=>'Datos de tu pareja', namePh:'Nombre y apellidos', eNone:'Completa los datos de tu pareja o marca «Voy solo/a».', menuMe:'Elige tu menú', normal:'Normal', veg:'Vegetariano', menuOf:i=>'Menú de tu pareja', partner:'Nombre de tu pareja', person:i=>`Nombre de la persona ${i}`, remove:i=>'Quitar pareja',
+      al:'Alergias e intolerancias (tuyas y de tu pareja)', alPh:'Opcional', ms:'¿Quieres dejarnos un mensaje? (opcional)',
       given:'Nombre', surname1:'Primer apellido', surname2:'Segundo apellido',
       reminderOpt:'Quiero recibir un recordatorio el día anterior a la boda (opcional).', emailLabel:'Tu correo electrónico', emailPrivacy:'Solo lo utilizaremos para enviarte el recordatorio de la boda.', reminderConfirm:'El día anterior a la boda recibirás un correo con toda la información.', eEmail:'Introduce un correo electrónico válido.', eDuplicate:'Hay dos personas con el mismo nombre y apellidos en esta respuesta. Revisa los datos.',
       send:'Enviar respuesta', sending:'Enviando…',
-      eName:'Escribe tu nombre y tus dos apellidos, porfa.', eAtt:'Dinos si vienes o no.', eWho:'Dinos con quién vienes.', eComp:'Falta el nombre o alguno de los dos apellidos de un acompañante.',
+      eName:'Escribe tu nombre y tus dos apellidos, porfa.', eAtt:'Dinos si vienes o no.', eWho:'Dinos con quién vienes.', eComp:'Falta el nombre o alguno de los dos apellidos de tu pareja.',
       eSend:'No hemos podido confirmar que se haya guardado. Vuelve a intentarlo con los mismos datos en un momento.',
       okYes:n=>`¡Gracias, ${n}!!`, okNo:n=>`Gracias por avisar, ${n}`, seeOne:'¡Nos vemos el 23 de abril!', seeMany:k=>'¡Nos vemos el 23 de abril!',
-      miss:'Te echaremos de menos.', done:'Respuesta enviada.', accept:'Aceptar', editResponse:'Modificar mi respuesta', changeNote:'Si cambias de opinión o necesitas modificar algún dato, vuelve a rellenar el formulario con el mismo nombre y apellidos y, por favor, avisa a Alejandro u Olaia.', pv:'Vista previa: esta respuesta todavía no se guarda en ningún sitio.'
+      miss:'Te echaremos de menos.', done:'Respuesta enviada.', accept:'Aceptar', editResponse:'Modificar mi respuesta', changeNote:'Si cambias de opinión o necesitas modificar algún dato, vuelve a rellenar el formulario con el mismo nombre y apellidos y, por favor, avisa a Olaia o Alejandro.', pv:'Vista previa: esta respuesta todavía no se guarda en ningún sitio.'
     },
     eu: {
-      discoHint:'UKITU BOLA!', musicTitle:'Musika ez dadila gelditu!', musicText:'Zein abesti ezin da falta gure ezkontzan? Lagundu egun berezi horretako musika aukeratzen.', addSong:'+ Beste abesti bat gehitu', song:'Abestiaren izena', artist:'Artista edo taldea', optional:'Aukerakoa', eSong:'Bete abestiaren eta artistaren izenak edo kendu lerroa.', removeSong:'Abestia kendu', originPh:'Herria edo geltokia', deadlinePrefix:'Formularioa bete ', preview:'Proba modua: erantzunak ez dira gordetzen.', animate:'Disko-bola mugitu',
+      discoHint:'UKITU BOLA!', musicTitle:'Musika ez dadila gelditu!', musicText:'Zein abesti ezin da falta gure ezkontzan? Lagundu egun berezi horretako musika aukeratzen.', addSong:'+ Beste abesti bat gehitu', song:'Abestiaren izena', artist:'Artista edo taldea', optional:'Aukerakoa · Gehienez 3 abesti', eSong:'Bete abestiaren eta artistaren izenak edo kendu lerroa.', eSongLimit:'Gehienez 3 abesti proposa ditzakezu.', removeSong:'Abestia kendu', originPh:'Herria edo geltokia', deadlinePrefix:'Formularioa bete ', preview:'Proba modua: erantzunak ez dira gordetzen.', animate:'Disko-bola mugitu',
 
-      doc:'Alejandro eta Olaia · 2027ko apirilaren 23a', dateLine:'2026ko abendua', sign:'Alejandro eta Olaia', hello:'Lagun eta senide maiteok:',
+      doc:'Olaia eta Alejandro · 2027ko apirilaren 23a', dateLine:'Data: 2027.04.23', sign:'Olaia eta Alejandro', hello:'Lagun eta senide maiteok:',
       q:'Etorriko zara?', sub:'Esan iezaguzu etorriko zaren ala ez.', name:'Zure izen-abizenak', att:'Etorrera',
-      yes:'Bai joango naz', no:'Ezin naz joan', busQ:'Autobusik behar dozu Elizara heltzeko?', busYes:'Bai', busNo:'Ez', busOrigin:'Nondik?', bilbao:'Bilbo', originProvisional:'Irteerak eta ordutegiak baieztatzeko dagoz.', returnTimes:'Itzulerako autobusak: 23:00 eta 01:00 (behin-behineko ordutegiak).', busNote:'Autobusa behar dozula markatzen badozu, zuretzat eta zugaz datozen guztientzat lekua gordeko dogu. Guztiok autobusez joango ez bazarie, mesedez, abisatu Alejandrori edo Olaiari.', eBus:'Esan iezaguzu elizara heltzeko autobusik behar dozun.', eOrigin:'Aukeratu nondik behar dozun autobusa.', who:'Nogaz etorriko zara?', solo:'Bakarrik noa', pareja:'Nire bikoteagaz', grupo:'Beste batzuekaz',
-      add:'+ Beste pertsona bat gehitu', acomp:'Norbaitegaz noa', addKid:'+ Haur bat gehitu', personN:i=>`${i}. pertsona`, namePh:'Izen-abizenak', eNone:'Gehitu gutxienez pertsona bat edo hautatu «Bakarrik noa».', menuMe:'Zure menua aukeratu', normal:'Arrunta', veg:'Begetarianoa', kidMenu:'Haurrena', pregMenu:'Haurdunentzat', menuOf:i=>`${i}. pertsonaren menua`, partner:'Zure bikotearen izena', person:i=>`${i}. pertsonaren izena`, remove:i=>`${i}. pertsona kendu`,
-      al:'Alergiak edo intolerantziak (aukerakoa)', alPh:'Zureak edo zugaz datorrenarenak', ms:'Mezuren bat utzi nahi diguzu? (aukerakoa)',
+      yes:'Bai, joango naiz', no:'Ezin naiz joan', busQ:'Autobusik behar duzu elizara heltzeko?', busYes:'Bai', busNo:'Ez', busOrigin:'Nondik?', bilbao:'Bilbo', originProvisional:'Irteerak eta ordutegiak baieztatzeko daude.', returnTimes:'Itzulerako autobusak: 23:00 eta 01:00 (behin-behineko ordutegiak).', busNote:'Autobusa behar duzula adierazten baduzu, zuretzat eta zure bikotekidearentzat ere (etortzen bada) lekua gordeko dugu. Bietako batek bakarrik behar badu autobusa, mesedez, jakinarazi Olaiari edo Alejandrori.', eBus:'Esan iezaguzu elizara heltzeko autobusik behar duzun.', eOrigin:'Aukeratu nondik behar duzun autobusa.', who:'Norekin etorriko zara?', solo:'Bakarrik joango naiz',
+      acomp:'Bikotekidearekin joango naiz', personN:i=>'Bikotekidearen datuak', namePh:'Izen-abizenak', eNone:'Bete bikotekidearen datuak edo hautatu «Bakarrik joango naiz».', menuMe:'Zure menua aukeratu', normal:'Arrunta', veg:'Begetarianoa', menuOf:i=>'Bikotekidearen menua', partner:'Bikotekidearen izena', person:i=>`${i}. pertsonaren izena`, remove:i=>'Bikotekidea kendu',
+      al:'Alergiak eta intolerantziak (Zeureak eta bikotekidearenak)', alPh:'Aukerakoa', ms:'Mezuren bat utzi nahi diguzu? (aukerakoa)',
       given:'Izena', surname1:'Lehen abizena', surname2:'Bigarren abizena',
-      reminderOpt:'Ezkontza bezperan oroigarri bat jaso nahi dot (aukerakoa).', emailLabel:'Zure helbide elektronikoa', emailPrivacy:'Ezkontzako oroigarria bidaltzeko bakarrik erabiliko dogu.', reminderConfirm:'Ezkontza bezperan informazio guztia jasoko dozu posta elektronikoz.', eEmail:'Idatzi baliozko helbide elektroniko bat.', eDuplicate:'Izen-abizen berberakaz bi pertsona dagoz erantzunean. Begiratu datuak, mesedez.',
+      reminderOpt:'Ezkontzaren bezperan mezu oroigarri bat jaso nahi dut', emailLabel:'Zure helbide elektronikoa', emailPrivacy:'Ezkontzako mezu oroigarria bidaltzeko bakarrik erabiliko dugu.', reminderConfirm:'Ezkontzaren bezperan informazio guztia jasoko duzu posta elektronikoz.', eEmail:'Idatzi baliozko helbide elektroniko bat.', eDuplicate:'Erantzunean izen-abizen berak dituzten bi pertsona daude. Egiaztatu datuak, mesedez.',
       send:'Erantzuna bidali', sending:'Bidaltzen…',
-      eName:'Idatzi zure izena eta bi abizenak, mesedez.', eAtt:'Esan iezaguzu etorriko zaren ala ez.', eWho:'Esan iezaguzu nogaz etorriko zaren.', eComp:'Laguntzaileren baten izena edo abizenen bat falta da.',
-      eSend:'Ezin izan dogu baieztatu erantzuna gorde danik. Saiatu barriz geroxeago datu berberakaz.',
+      eName:'Idatzi zure izena eta bi abizenak, mesedez.', eAtt:'Esan iezaguzu etorriko zaren ala ez.', eWho:'Esan iezaguzu norekin etorriko zaren.', eComp:'Bikotekidearen izena edo bi abizenetako bat falta da.',
+      eSend:'Ezin izan dugu baieztatu erantzuna gorde denik. Saiatu berriro geroago datu berekin.',
       okYes:n=>`Eskerrik asko, ${n}!!`, okNo:n=>`Eskerrik asko abisatzeagatik, ${n}`, seeOne:'Apirilaren 23an ikusiko gara!', seeMany:k=>'Apirilaren 23an ikusiko gara!',
-      miss:'Faltan botako zaitugu.', done:'Erantzuna bidalita.', accept:'Onartu', editResponse:'Erantzuna aldatu', changeNote:'Iritziz aldatzen badozu edo daturen bat aldatu behar badozu, bete barriz formularioa izen-abizen berberakaz, eta Alejandro edo Olaia abisatu mesedez.', pv:'Aurrebista: erantzun hau oraindik ez da inon gordetzen.'
+      miss:'Faltan botako zaitugu.', done:'Erantzuna bidalita.', accept:'Onartu', editResponse:'Erantzuna aldatu', changeNote:'Iritziz aldatzen baduzu edo daturen bat aldatu behar baduzu, bete berriro formularioa izen-abizen berekin, eta mesedez jakinarazi Olaiari edo Alejandrori.', pv:'Aurrebista: erantzun hau oraindik ez da inon gordetzen.'
     }
   };
   const $ = i => document.getElementById(i);
@@ -236,7 +231,7 @@ const BUS_ORIGINS = ['Bermeo','Bilbao']; // Mantener sincronizado con ORIGENES e
   function companionField(i,field,label,cls='') {
     return `<div class="${cls}"><label for="c${i}${field}">${t(label)}</label><input type="text" id="c${i}${field}" data-i="${i}" data-field="${field}" autocomplete="off" required maxlength="100" placeholder="${t(label)}"></div>`;
   }
-  const MK = {normal:'normal', vegetariano:'veg', infantil:'kidMenu', embarazada:'pregMenu'};
+  const MK = {normal:'normal', vegetariano:'veg'};
   function renderComp() {
     $('comp').innerHTML = S.comp.map((c, i) => `<div class="person">
       <div class="ph"><span>${t('personN')(i + 2)}</span><button type="button" class="x" data-r="${i}" aria-label="${t('remove')(i + 2)}">×</button></div>
@@ -244,8 +239,6 @@ const BUS_ORIGINS = ['Bermeo','Bilbao']; // Mantener sincronizado con ORIGENES e
       <div class="seg" role="group" aria-label="${t('menuOf')(i + 2)}">${Object.keys(MK).map(m => `<button type="button" data-ci="${i}" data-mv="${m}" aria-pressed="${(c.m || 'normal') === m}">${t(MK[m])}</button>`).join('')}</div>
     </div>`).join('');
     S.comp.forEach((c, i) => { ['n','a1','a2'].forEach(k => { $('c' + i + k).value = c[k] || ''; }); });
-    $('adds').hidden = S.w !== 'acomp';
-    $('add').disabled = $('addKid').disabled = S.comp.length >= 19;
   }
 
   function render() {
@@ -339,14 +332,14 @@ const BUS_ORIGINS = ['Bermeo','Bilbao']; // Mantener sincronizado con ORIGENES e
   function renderSongs(){
     $('songs').innerHTML='';
     S.songs.forEach((s,i)=>{const row=document.createElement('div');row.className='song-row';for(const field of ['title','artist']){const el=document.createElement('input');el.type='text';el.maxLength=150;el.placeholder=t(field==='title'?'song':'artist');el.setAttribute('aria-label',el.placeholder+' '+(i+1));el.dataset.songIndex=i;el.dataset.field=field;el.value=s[field];row.appendChild(el);}const b=document.createElement('button');b.type='button';b.className='x';b.textContent='×';b.setAttribute('aria-label',t('removeSong')+' '+(i+1));b.dataset.removeSong=i;row.appendChild(b);$('songs').appendChild(row);});
-    $('addSong').disabled=S.songs.length>=10;
+    $('addSong').disabled=S.songs.length>=MAX_SONGS;
   }
   function bind() {
     const palette=['#e9dfcf','#b9a184','#f7f1e5','#a88c70','#d6c3a9','#c9b398','#fff9ec','#8c725b'];
     for(let r=0;r<13;r++)for(let c=0;c<13;c++){const t=document.createElementNS('http://www.w3.org/2000/svg','rect');for(const [k,v] of Object.entries({x:13+c*8,y:54+r*8,width:7.4,height:7.4,fill:palette[(r*7+c*3+r*c)%palette.length]}))t.setAttribute(k,v);$('tiles').appendChild(t);}
     let discoTimer;
     $('discoBall').addEventListener('click',()=>{clearTimeout(discoTimer);$('discoBall').classList.remove('dancing');$('discoStage').classList.remove('active');void $('discoBall').offsetWidth;$('discoBall').classList.add('dancing');$('discoStage').classList.add('active');discoTimer=setTimeout(()=>{$('discoBall').classList.remove('dancing');$('discoStage').classList.remove('active');},4200);});
-    $('addSong').addEventListener('click',()=>{if(S.songs.length<10){S.songs.push({title:'',artist:''});renderSongs();$('songs').lastElementChild.querySelector('input').focus();}});
+    $('addSong').addEventListener('click',()=>{if(S.songs.length<MAX_SONGS){S.songs.push({title:'',artist:''});renderSongs();$('songs').lastElementChild.querySelector('input').focus();}});
     $('songs').addEventListener('input',e=>{const el=e.target;if(el.dataset.songIndex!=null)S.songs[+el.dataset.songIndex][el.dataset.field]=el.value;});
     $('songs').addEventListener('click',e=>{const el=e.target.closest('[data-remove-song]');if(!el)return;S.songs.splice(+el.dataset.removeSong,1);if(!S.songs.length)S.songs.push({title:'',artist:''});renderSongs();});
     document.querySelector('.lang').addEventListener('click', e => {
@@ -396,9 +389,6 @@ const BUS_ORIGINS = ['Bermeo','Bilbao']; // Mantener sincronizado con ORIGENES e
       if (!S.comp.length) S.w = 'solo';
       renderComp(); render();
     });
-    const addPerson = m => { if (S.comp.length >= 19) return; S.comp.push({n:'',a1:'',a2:'',m}); renderComp(); $('c' + (S.comp.length - 1) + 'n').focus(); };
-    $('add').addEventListener('click', () => addPerson('normal'));
-    $('addKid').addEventListener('click', () => addPerson('infantil'));
     $('editResponse').addEventListener('click', () => {
       S.sent = false; S.ack = false;
       $('err').textContent = ''; renderComp(); render();
@@ -421,13 +411,14 @@ const BUS_ORIGINS = ['Bermeo','Bilbao']; // Mantener sincronizado con ORIGENES e
       if (S.att === 'si' && !['si','no'].includes(S.bus)) return err('eBus');
       if (S.att === 'si' && S.bus === 'si' && !BUS_ORIGINS.includes(S.busOrigin)) return err('eOrigin');
       if (S.att === 'si' && !S.w) return err('eWho');
-      if (S.att === 'si' && S.w === 'acomp' && !S.comp.length) return err('eNone');
+      if (S.att === 'si' && S.w === 'acomp' && S.comp.length!==1) return err('eNone');
       const companions = S.att === 'si' ? S.comp.map(c => ({...nameParts(c.n,c.a1,c.a2),menu:c.m || 'normal'})) : [];
       if (companions.some(c => !validName(c))) return err('eComp');
       const names = [principal,...companions].map(p => normKey(fullName(p)));
       if (new Set(names).size !== names.length) return err('eDuplicate');
       if (S.att === 'si' && S.reminder && !validEmail(S.email.trim())) return err('eEmail');
       const songs=S.songs.map(s=>({title:s.title.trim(),artist:s.artist.trim()})).filter(s=>s.title||s.artist);
+      if(S.att==='si' && songs.length>MAX_SONGS) return err('eSongLimit');
       if(S.att==='si' && songs.some(s=>!s.title||!s.artist)) return err('eSong');
       err('');
       const si = S.att === 'si';
